@@ -210,6 +210,35 @@ a{color:var(--green2)}
 :root[data-theme="dark"] .qod-option.correct{background:#20372C!important;border-color:#71977A!important;color:#E2F1E4!important}
 :root[data-theme="dark"] .qod-option.incorrect{background:#3A292B!important;border-color:#B77D75!important;color:#F8E4E0!important}
 
+
+/* Selected style A: Navy Blue — bold question and all answer choices */
+.question-day-panel > p strong{
+ font-weight:800!important;
+ color:#142B4A!important;
+}
+.qod-option{
+ font-weight:800!important;
+ color:#142B4A!important;
+ background:#EAF0F8!important;
+ border:1px solid #C7D5E7!important;
+}
+.qod-option:hover:not(:disabled){
+ background:#DDE7F3!important;
+ border-color:#D4AF37!important;
+}
+:root[data-theme="dark"] .question-day-panel > p strong{
+ color:#D4AF37!important;
+}
+:root[data-theme="dark"] .qod-option{
+ color:#F7F5EF!important;
+ background:#142B4A!important;
+ border-color:#526985!important;
+}
+:root[data-theme="dark"] .qod-option:hover:not(:disabled){
+ background:#203B5C!important;
+ border-color:#D4AF37!important;
+}
+
 </style>
 </head>
 <body>
