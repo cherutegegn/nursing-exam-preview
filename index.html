@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142B4A">\n<script>
+try{const savedTheme=localStorage.getItem("neh-theme");if(savedTheme==="light"||savedTheme==="dark")document.documentElement.dataset.theme=savedTheme;}catch(e){}
+</script>
+<title>Nursing Exit Exam Preparations | Cheru Tegegn</title>
+<meta name="description" content="Nursing Exit Exam Preparations: practice questions, explanations and mock exams."/>
+<meta property="og:title" content="Nursing Exit Exam Preparations | Cheru Tegegn"/>
+<meta property="og:site_name" content="Nursing Exit Exam Preparations"/>
+<meta property="og:description" content="Practice nursing exit exam questions by year, review explanations and take mock exams."/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@meshesha/pptxjs@2.0.0/dist/pptxjs.umd.min.js"></script>
+
+<style>
+:root{--bg:#081a14;--panel:#10271f;--panel2:#163329;--line:#29483c;--green:#54d6a7;--green2:#1b9b70;--text:#eef8f2;--muted:#a8beb3;--gold:#f4c95d;--red:#ff7777;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#164d3a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#073b2cf2;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#5ce0b1,#16865f);display:grid;place-items:center;color:#063323;font-weight:900;font-size:20px}.brand h1{font:700 21px Georgia,serif;margin:0}.brand small{display:block;color:#b6d8c9;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#d7eee3;padding:10px 14px;border-radius:12px}nav button.active,nav button:hover{background:#ffffff20;color:white}
+main{padding:28px 0 60px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:stretch}.hero-copy,.profile-card,.panel,.year-card,.stat{background:linear-gradient(145deg,#142e24,#0e241c);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow)}
+.hero-copy{padding:32px;position:relative;overflow:hidden}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font:700 clamp(34px,5vw,52px)/1.08 Georgia,serif;margin:12px 0}.hero h2 span{color:var(--green)}.hero p{color:var(--muted);max-width:620px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid #3f9273;background:#153f30;color:#eafff4;padding:11px 17px;border-radius:12px;font-weight:700}.btn.primary{background:var(--green);border-color:var(--green);color:#063323}.btn.ghost{background:transparent}
+.profile-card{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.profile-card img{width:145px;height:145px;object-fit:cover;border-radius:50%;border:4px solid var(--green);box-shadow:0 0 0 8px #54d6a71c}.profile-card h3{margin:15px 0 0;font-size:20px}.profile-card p{margin:3px 0;color:var(--muted);font-size:13px}.credit{color:var(--green)!important;font-weight:800;letter-spacing:1.3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 30px}.stat{padding:17px 19px}.stat strong{display:block;color:var(--green);font:700 30px Georgia,serif}.stat span{color:var(--muted);font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{font:700 29px Georgia,serif;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.year-card{padding:20px;cursor:pointer;transition:.2s}.category-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.category-lock{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #e5a04a;border-radius:9px;background:#503516;color:#ffd08a;font-size:12px;font-weight:900;white-space:nowrap}.category-free{display:inline-flex;padding:6px 9px;border:1px solid #42b98c;border-radius:9px;color:#8ce8c3;font-size:12px;font-weight:900}.year-card:hover{transform:translateY(-3px);border-color:var(--green)}.year-card strong{font:700 38px Georgia,serif;color:var(--green)}.year-card small{display:block;color:var(--muted);margin:4px 0 13px}.bar{height:7px;background:#29483c;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:0}
+.panel{padding:24px;margin-top:20px}.panel h2{font:700 27px Georgia,serif;margin:0 0 6px}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input,.toolbar select{background:#091e16;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:170px}
+.question{background:#0b2118;border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:15px}.qmeta{font-size:12px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1px}.question h3{font-size:18px;margin:9px 0 15px}.option{display:block;width:100%;text-align:left;background:#142e24;border:1px solid #315344;color:var(--text);padding:12px 14px;border-radius:11px;margin:8px 0}.option:hover{border-color:var(--green)}.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#164936}.option.wrong{border-color:var(--red);background:#482323}.answer-actions{margin-top:12px}.feedback-good{color:var(--green);font-weight:800}.feedback-bad{color:var(--red);font-weight:800}.explanation{margin-top:14px;padding:14px;border-left:3px solid var(--green);background:#122e23;border-radius:8px;color:#d7e9df}.hide{display:none!important}
+.progress-list{display:grid;gap:12px}.progress-row{display:grid;grid-template-columns:150px 1fr 50px;align-items:center;gap:12px}.progress-row .bar{height:10px}
+footer{border-top:1px solid #ffffff18;padding:22px 0;color:var(--muted);font-size:13px;text-align:center}footer strong{color:var(--green);letter-spacing:1.5px}
+.empty{padding:25px;text-align:center;border:1px dashed #456757;border-radius:14px;color:var(--muted)}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.years{grid-template-columns:repeat(2,1fr)}.hero-copy{padding:25px}.progress-row{grid-template-columns:105px 1fr 40px;font-size:13px}}
+@media(max-width:390px){.shell{padding:0 14px}.years{gap:9px}.year-card{padding:14px}.year-card strong{font-size:31px}}
+
+/* Additive light theme: existing dark theme remains the default. */
+:root[data-theme="light"]{
+ --bg:#f3f8f5;--panel:#ffffff;--panel2:#edf5f0;--line:#d5e3da;
+ --green:#087a52;--green2:#0b8a60;--text:#183329;--muted:#5d7168;
+ --gold:#8a5a00;--red:#c62828;--shadow:0 12px 32px #18332912;
+}
+:root[data-theme="light"] body{background:radial-gradient(circle at 80% -10%,#d8eee2 0,transparent 35%),var(--bg);color:var(--text)}
+:root[data-theme="light"] header{background:#ffffffed;border-bottom-color:var(--line)}
+:root[data-theme="light"] nav button{color:#36564a}
+:root[data-theme="light"] nav button.active,:root[data-theme="light"] nav button:hover{background:#e2f1e8;color:#14543b}
+:root[data-theme="light"] .hero-copy,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .year-card,
+:root[data-theme="light"] .stat{background:var(--panel);border-color:var(--line)}
+:root[data-theme="light"] .btn{background:#e8f3ed;border-color:#b8d4c5;color:#174b37}
+:root[data-theme="light"] .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+:root[data-theme="light"] .btn.ghost{background:transparent}
+:root[data-theme="light"] .toolbar input,
+:root[data-theme="light"] .toolbar select,
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea{background:#fff!important;color:var(--text)!important;border-color:var(--line)!important}
+:root[data-theme="light"] .question{background:#f8fcf9;border-color:var(--line)}
+:root[data-theme="light"] .option{background:#edf5f0;border-color:#c9ddd1;color:var(--text)}
+:root[data-theme="light"] .option.correct{background:#d9f3e5;border-color:#4aa77b}
+:root[data-theme="light"] .option.wrong{background:#fde7e7;border-color:#d77b7b}
+:root[data-theme="light"] .explanation{background:#eaf5ee;color:#284d3b}
+:root[data-theme="light"] .bar{background:#dce9e1}
+:root[data-theme="light"] footer{border-top-color:var(--line)}
+:root[data-theme="light"] .category-lock{background:#fff2dc;color:#805000;border-color:#e3bd7c}
+:root[data-theme="light"] .category-free{color:#087a52;border-color:#8bc8a9}
+:root[data-theme="light"] .empty{border-color:#b8cec0;color:var(--muted)}
+.theme-toggle{white-space:nowrap;font-weight:700}
+@media(max-width:760px){.theme-toggle{padding:8px 11px}}
+
+/* PREVIEW THEME: Royal Navy, Champagne Gold, White and Ivory */
+:root{--bg:#F7F5EF;--panel:#FFFFFF;--panel2:#F0EDE4;--line:#D9D4C8;--green:#D4AF37;--green2:#142B4A;--text:#292929;--muted:#66645F;--gold:#D4AF37;--red:#B83A3A;--shadow:0 12px 35px #142b4a18}
+:root[data-theme="dark"]{--bg:#101D2B;--panel:#172A40;--panel2:#203750;--line:#344B62;--green:#D4AF37;--green2:#D4AF37;--text:#F7F5EF;--muted:#C0C8D0;--gold:#D4AF37;--red:#FF8585;--shadow:0 16px 40px #0006}
+body{background:radial-gradient(circle at 85% -10%,#D4AF3722 0,transparent 34%),var(--bg);color:var(--text)}
+header{background:#142B4A; border-bottom:2px solid #D4AF37}
+.brand-mark{background:linear-gradient(135deg,#F7F5EF,#D4AF37);color:#142B4A}
+.brand h1{color:#fff}
+nav button{border-color:#ffffff24;color:#F7F5EF}
+nav button.active,nav button:hover{background:#D4AF37;color:#142B4A;border-color:#D4AF37}
+button.primary,.primary,button[type="submit"]{background:#142B4A;color:#fff;border:1px solid #D4AF37}
+button.primary:hover,.primary:hover,button[type="submit"]:hover{background:#203D60}
+.panel,.card,.question-card{border-color:var(--line)}
+.eyebrow,.section-label{color:#B18B16}
+a{color:var(--green2)}
+.theme-toggle{border-color:#D4AF37!important}
+.preview-ribbon{margin:14px auto 0;padding:10px 14px;border:1px solid #D4AF37;border-radius:12px;background:#142B4A;color:#fff;text-align:center;font-weight:700;letter-spacing:.04em;font-size:12px}
+:root[data-theme="dark"] .preview-ribbon{background:#203750;color:#F7F5EF}
+
+</style>
+</head>
+<body>
+<div class="shell"><div class="preview-ribbon">DESIGN PREVIEW · TEST VERSION · LIVE DATABASE NOT CONNECTED</div></div>
+<header><div class="shell top">
+ <div class="brand"><div class="brand-mark">N</div><div><h1>Nursing Exit Exam Preparations</h1><small>Learn · Practice · Succeed</small></div></div>
+ <nav aria-label="Main navigation">
+  <button class="active" data-page="home">Home</button><button data-page="study">Study Materials</button><button data-page="about">About Us</button><button data-page="account">Student account</button><button data-page="practice">Practice</button><button data-page="tutor">AI Tutor</button><button data-page="mock">Mock exam</button><button data-page="progress">Progress</button><button data-page="admin" id="adminNav">Admin login</button><button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch color theme">☀️ Light</button>
+ </nav>
+</div></header>
+<main class="shell">
+<section id="about" class="page hide"><div class="panel" style="text-align:center"><div class="eyebrow">About Us</div><h2>About this platform</h2><img src="cheru-tegegn.jpg" alt="Cheru Tegegn" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid var(--green);margin:16px auto"><h3>Cheru Tegegn</h3><p class="credit">DEVELOPED AND DESIGNED BY CHERU TEGEGN</p><p class="muted">Nursing Exit Exam Preparations is a learning platform created to help nursing students prepare through practice questions, instant answer checking, detailed explanations and mock examinations.</p></div></section>
+<section id="account" class="page hide"><div class="panel"><div class="eyebrow">Student account</div><h2>Register or sign in</h2><div id="studentLoggedOut"><input id="studentName" placeholder="Full name"><input id="studentPhone" placeholder="Phone number"><input id="studentPassword" type="password" placeholder="Password (minimum 6 characters)"><div class="toolbar"><button class="btn primary" id="studentRegister">Create account</button><button class="btn" id="studentSignIn">Sign in</button></div><p id="studentAuthMessage" class="muted"></p></div><div id="studentLoggedIn" class="hide"><p id="studentWelcome"></p><h3 id="premiumStatus">Free account</h3><p id="premiumExpiry" class="muted"></p><div class="question"><h3>Verify Student Portal account</h3><p class="muted">Already an active student in the Nursing Student Portal? Verify with your existing Student ID and Student Portal password to receive permanent Premium access.</p><input id="portalStudentId" inputmode="numeric" autocomplete="username" placeholder="Student Portal ID"><input id="portalStudentPassword" type="password" autocomplete="current-password" placeholder="Student Portal password"><button class="btn primary" id="verifyPortalStudent">Verify Student Portal</button><p id="portalVerificationMessage" class="muted" role="status"></p></div><h3>Unlock full question bank</h3><select id="premiumPlan"><option value="7">7 days — 100 ETB</option><option value="30">30 days — 200 ETB</option><option value="90">90 days — 400 ETB</option></select><p id="cbePaymentDetails" class="muted">CBE Birr details will appear here.</p><input id="paymentReference" placeholder="CBE Birr transaction reference"><label for="paymentScreenshot">Upload payment screenshot (JPG, PNG or WebP)</label><input id="paymentScreenshot" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn primary" id="submitPayment">Submit payment</button><p id="paymentMessage" class="muted"></p><h3>My payment requests</h3><div id="myPaymentRequests"></div><button class="btn" id="studentSignOut">Sign out</button></div></div></section>
+<section id="home" class="page">
+ <div class="hero">
+  <div class="hero-copy"><div class="eyebrow">Your nursing exam companion</div><h2>Prepare smarter.<br><span>Pass with confidence.</span></h2>
+   <p>Practice nursing questions, review explanations, and monitor your preparation in one place. Choose an exam year or start a practice session.</p>
+   <div class="actions"><button class="btn primary" onclick="showPage('practice')">Start practicing</button><button class="btn ghost" onclick="showPage('mock')">Take mock exam</button></div>
+  </div>
+  
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="totalStat">0</strong><span>Questions available</span></div>
+  <div class="stat"><strong id="answeredStat">0</strong><span>Questions answered</span></div>
+  <div class="stat"><strong id="accuracyStat">0%</strong><span>Accuracy</span></div>
+  <div class="stat"><strong>2015–2026</strong><span>Exam-year library</span></div>
+ </div>
+ <div class="section-head"><div><h2>Choose an exam year</h2><p>Select a year to practice its question bank.</p></div></div>
+ <div class="years" id="yearGrid"></div>
+ <div class="panel"><h2>Question bank</h2><p class="muted">Questions are available in each year from 2015–2020. Premium unlocks the remaining questions.</p><button class="btn" onclick="showPage('practice')">Open question bank</button></div>
+</section>
+
+<section id="study" class="page hide">
+ <div class="panel">
+  <div class="eyebrow">Core nursing subjects</div><h2>📚 Nursing Study Materials</h2>
+  <p class="muted">Choose a subject to read organized notes and PDF study resources.</p>
+  <div class="years" id="studySubjectGrid">
+   <div class="year-card" onclick="openStudySubject('Fundamentals')"><strong style="font-size:25px">Fundamentals</strong><small>Fundamentals of Nursing</small><span class="muted">Open materials →</span></div>
+   <div class="year-card" onclick="openStudySubject('Medical-Surgical')"><strong style="font-size:25px">Medical-Surgical</strong><small>Medical-Surgical Nursing</small><span class="muted">Open materials →</span></div>
+   <div class="year-card" onclick="openStudySubject('Pediatrics')"><strong style="font-size:25px">Pediatrics</strong><small>Pediatric Nursing</small><span class="muted">Open materials →</span></div>
+   <div class="year-card" onclick="openStudySubject('Maternal Health')"><strong style="font-size:25px">Maternal Health</strong><small>Maternal Health Nursing</small><span class="muted">Open materials →</span></div>
+  </div>
+  <div id="studySubjectArea" class="hide">
+   <div class="toolbar"><button class="btn" onclick="backToStudySubjects()">← All subjects</button></div>
+   <h2 id="studySubjectTitle">Study materials</h2>
+   <div id="studyMaterialList"><div class="empty">Loading materials…</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="practice" class="page hide">
+ <div class="panel"><div class="eyebrow">Question practice</div><h2>Choose a question category</h2><p class="muted">Questions are available in each year from 2015–2020. The remaining questions require Premium access.</p>
+  <div class="years" id="practiceYearGrid"></div>
+  <div id="practiceQuestionArea" class="hide">
+   <div class="toolbar"><button class="btn" onclick="backToPracticeCategories()">← All categories</button></div>
+   <h2 id="practiceCategoryTitle">Questions</h2>
+   <div class="toolbar"><select id="yearFilter"><option value="all">All years</option></select><select id="subjectFilter"><option value="all">All subjects</option></select><input id="searchBox" placeholder="Search questions…"></div>
+   <div id="questionList"></div>
+   <p class="muted" style="font-size:12px">Questions are read from the shared online question bank. Only the administrator can add or change them.</p>
+  </div>
+ </div>
+</section>
+
+<section id="tutor" class="page hide">
+ <div class="panel"><div class="eyebrow">AI-powered learning assistant</div><h2>🩺 AI Nursing Tutor</h2>
+ <p class="muted">Ask nursing questions, request simple explanations, or practise clinical scenarios. Always verify clinical decisions with your instructors and current local guidelines.</p>
+ <label for="tutorQuestion">What would you like to learn?</label>
+ <textarea id="tutorQuestion" placeholder="Example: Explain the difference between pre-eclampsia and eclampsia..." style="width:100%;min-height:130px;padding:14px;margin:10px 0;background:#091e16;color:white;border:1px solid #29483c;border-radius:10px"></textarea>
+ <div class="toolbar"><button class="btn primary" id="askTutor">Ask Nursing Tutor</button><button class="btn" id="clearTutor">Clear</button></div>
+ <p id="tutorStatus" class="muted" role="status"></p><div id="tutorAnswer" class="explanation hide" style="white-space:pre-wrap"></div>
+ </div>
+</section>
+<section id="mock" class="page hide">
+ <div class="panel"><div class="eyebrow">Timed assessment</div><h2>Mock examination</h2><p class="muted">Free students can take a 10-question mock exam using the 2015 and 2017 question bank. Premium students can access the full question bank.</p>
+  <div class="stats"><div class="stat"><strong id="timer">10:00</strong><span>Time allowed</span></div><div class="stat"><strong id="mockCount">0/10</strong><span>Answered</span></div><div class="stat"><strong id="mockScore">—</strong><span>Score</span></div><div class="stat"><strong>10</strong><span>Questions</span></div></div>
+  <button class="btn primary" id="startMock">Start / restart mock exam</button><div id="mockArea"></div><hr style="margin:30px 0;border-color:#29483c">
+<h3>📚 Published Practice Exams</h3>
+<div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr"><input id="studentExamName" maxlength="100" placeholder="Your full name"><input id="studentExamId" maxlength="60" placeholder="Student ID"></div>
+<p class="muted">Your registered name and phone number can be used automatically. You may edit them below.</p>
+<p id="studentExamMessage" class="muted" role="status"></p>
+<div id="studentMockList"></div>
+<div id="studentMockRunner"></div>
+ </div>
+</section>
+<section id="admin" class="page hide">
+ <div class="panel"><div class="eyebrow">Restricted access</div><h2>Administrator dashboard</h2><p class="muted">Only the authorized administrator account can manage the shared question bank.</p>
+  <div id="adminLoggedOut"><label>Email <input id="adminEmail" type="email" autocomplete="username" placeholder="Administrator email"></label><label>Password <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></label><div class="toolbar"><button class="btn primary" id="adminSignIn">Sign in</button></div><p class="muted" id="adminMessage" role="status"></p></div>
+  <div id="adminLoggedIn" class="hide"><p id="adminWelcome" class="muted"></p><div class="toolbar"><button class="btn" id="adminSignOut">Sign out</button></div>
+<hr style="margin:30px 0;border-color:#29483c">
+<h3>CBE Birr payment settings</h3><input id="cbeAccountName" placeholder="CBE Birr account name"><input id="cbePhoneNumber" placeholder="CBE Birr phone number"><textarea id="cbeInstructions" placeholder="Payment instructions"></textarea><button class="btn" id="saveCbeSettings">Save payment details</button><p id="cbeAdminMessage"></p><h3>Student payment requests</h3><div id="adminPaymentRequests"></div>
+<h3>📚 Study Materials Management</h3>
+<p class="muted">Choose a core subject, then write a note or upload a PDF or PowerPoint presentation for students to read.</p>
+<div class="toolbar"><select id="studyMaterialSubject"><option value="Fundamentals">Fundamentals of Nursing</option><option value="Medical-Surgical">Medical-Surgical Nursing</option><option value="Pediatrics">Pediatric Nursing</option><option value="Maternal Health">Maternal Health Nursing</option></select><select id="studyMaterialType"><option value="note">Written note</option><option value="pdf">PDF file</option><option value="ppt">PowerPoint file</option></select></div>
+<input id="studyMaterialTitle" placeholder="Material title / chapter name" style="width:100%;padding:12px;margin:6px 0">
+<textarea id="studyMaterialContent" placeholder="Write your study note here…" style="width:100%;min-height:160px;padding:12px;margin:6px 0;background:#091e16;color:white;border:1px solid #29483c;border-radius:10px"></textarea>
+<label for="studyMaterialFile" id="studyMaterialFileLabel">Choose PDF file</label>
+<input id="studyMaterialFile" type="file" accept="application/pdf,.pdf" style="display:block;margin:8px 0">
+<div id="studyPptOriginalWrap" class="hide">
+ <label for="studyPptOriginalFile">For PowerPoint: also choose the original PPT/PPTX file</label>
+ <input id="studyPptOriginalFile" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" style="display:block;margin:8px 0">
+ <p class="muted">Students will read the converted PDF vertically. The original presentation is retained for the administrator.</p>
+</div>
+<div class="toolbar"><button class="btn primary" id="saveStudyMaterial">Publish material</button><button class="btn" id="cancelStudyMaterialEdit">Clear form</button></div>
+<p id="studyMaterialAdminMessage" class="muted" role="status"></p>
+<h3>Published Study Materials</h3><div id="adminStudyMaterialList"></div>
+<h3>📚 Practice Exam Management</h3>
+<p class="muted">Upload complete mock exams separately.</p>
+
+<input id="mockTitle" placeholder="Mock Exam 1"
+style="width:100%;padding:12px;margin:8px 0">
+
+<input id="mockDescription" placeholder="Exam description"
+style="width:100%;padding:12px;margin:8px 0">
+
+<label>Duration in minutes</label>
+<input id="mockDuration" type="number" value="120" min="1"
+style="width:100%;padding:12px;margin:8px 0">
+
+<label><input type="checkbox" id="mockPremium" checked> Premium exam (paid students only)</label>
+<label>Upload exam JSON</label>
+<input id="mockJsonFile" type="file" accept=".json,application/json">
+
+<div class="toolbar">
+<button class="btn" id="previewMockUpload">Preview exam</button>
+<button class="btn primary" id="publishMockUpload">Publish exam</button>
+</div>
+
+<p id="mockUploadMessage" class="muted"></p>
+<div id="mockUploadPreview"></div>
+
+<h3>Uploaded Practice Exams</h3>
+<div id="adminMockList"></div>
+<h3>📊 Student Mock Exam Results</h3>
+<p class="muted">Completed published exams submitted by students.</p>
+<div id="adminMockResults"></div>
+   <h3>Add a question</h3><div class="toolbar"><select id="qYear"></select><select id="qSubject"><option>Fundamentals</option><option>Medical-Surgical</option><option>Maternal Health</option><option>Pediatrics</option><option>Public Health</option><option>Psychiatry</option></select></div>
+   <input id="qText" placeholder="Question text" style="width:100%;margin:6px 0;padding:12px"><div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr"><input id="opt0" placeholder="Option A"><input id="opt1" placeholder="Option B"><input id="opt2" placeholder="Option C"><input id="opt3" placeholder="Option D"></div>
+   <div class="toolbar"><select id="qAnswer"><option value="0">Correct answer: A</option><option value="1">Correct answer: B</option><option value="2">Correct answer: C</option><option value="3">Correct answer: D</option></select></div><label><input type="checkbox" id="qPremium"> Premium question (paid students only)</label><textarea id="qExplanation" placeholder="Detailed explanation" style="width:100%;min-height:100px;padding:12px;background:#091e16;color:white;border:1px solid #29483c;border-radius:10px"></textarea><div class="toolbar"><button class="btn primary" id="saveQuestion">Publish question</button><button class="btn" onclick="document.getElementById('adminJson').click()">Bulk import JSON</button><input class="hide" type="file" id="adminJson" accept=".json,application/json"></div><p class="muted" id="uploadMessage"></p><h3>Published questions</h3><div id="adminQuestionList"></div>
+  </div>
+ </div>
+</section>
+<section id="progress" class="page hide">
+ <div class="panel"><div class="eyebrow">Your learning record</div><h2>Progress</h2><p class="muted">Your activity is saved in this browser on this device.</p><div class="stats"><div class="stat"><strong id="pAnswered">0</strong><span>Answered</span></div><div class="stat"><strong id="pCorrect">0</strong><span>Correct</span></div><div class="stat"><strong id="pAccuracy">0%</strong><span>Accuracy</span></div><div class="stat"><strong id="pRemaining">0</strong><span>Not yet answered</span></div></div><div id="subjectProgress" class="progress-list"></div><button class="btn" style="margin-top:20px" id="resetProgress">Reset my progress</button></div>
+</section>
+</main>
+<footer><div class="shell">© 2026 Nursing Exit Exam Preparations · <strong>DESIGNED BY CHERU TEGEGN</strong></div></footer>
+<script>
+// Suppress browser alert popups; messages remain available in the page UI where needed.
+window.alert = function() {};
+const demoQuestions=[];
+// Configure these two public Supabase project values after creating your project. Never put a service-role key here.
+const SUPABASE_URL = "YOUR_PREVIEW_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "YOUR_PREVIEW_SUPABASE_ANON_KEY";
+const sbReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+const sb = (sbReady && window.supabase && typeof window.supabase.createClient === "function") ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let currentAdmin = null;
+let studentHasPremiumAccess = false;
+let portalStudentVerified = false;
+let questionCatalog=[];
+async function loadSharedQuestions(){ if(!sb)return; const [q,cat]=await Promise.all([sb.rpc("get_accessible_nursing_questions"),sb.rpc("get_question_catalog")]); questionCatalog=cat.error?[]:(cat.data||[]); questions=q.error?[]:(q.data||[]); renderYears(); renderQuestions(); renderStats(); if(q.error){console.error("Question bank load failed:",q.error);$("questionList").innerHTML='<p class="muted">Question content could not load. Please contact the administrator.</p>';} if(cat.error){console.error("Question category catalog failed:",cat.error);if(!questionCatalog.length&&!questions.length){$("yearGrid").innerHTML='<div class="empty">Question categories could not load: '+esc(cat.error.message)+'</div>';}} }
+async function checkAdmin(){ if(!sb)return; const {data:{session}}=await sb.auth.getSession(); currentAdmin=session?.user||null; if(currentAdmin){const {data,error}=await sb.from("admin_users").select("user_id").eq("user_id",currentAdmin.id).maybeSingle(); if(error||!data)currentAdmin=null;} updateAdminUI(); }
+function updateAdminUI(){ const ok=!!currentAdmin; $("adminLoggedOut").classList.toggle("hide",ok);$("adminLoggedIn").classList.toggle("hide",!ok);$("adminNav").textContent="Admin"; if(ok){$("adminWelcome").textContent="Signed in as "+currentAdmin.email;loadAdminQuestions();loadAdminStudyMaterials();loadAdminMockExams();loadAdminMockResults();loadCbeAdmin();} }
+async function loadAdminQuestions(){if(!currentAdmin)return;const {data,error}=await sb.from("nursing_questions").select("id,year,subject,topic,question,is_premium").order("year").order("created_at",{ascending:false});$("adminQuestionList").innerHTML=error?"Could not load questions.":(data||[]).map(q=>`<div class="question"><b>${q.year} · ${esc(q.subject)} · ${q.is_premium ? "PREMIUM" : "FREE"}</b><p>${esc(q.question)}</p><button class="btn" onclick="editQuestion('${q.id}')">Edit</button> <button class="btn" onclick="deleteQuestion('${q.id}')">Delete</button></div>`).join("")||"No uploaded questions yet.";}
+async function editQuestion(id){if(!currentAdmin)return;const {data:q,error:readError}=await sb.from("nursing_questions").select("*").eq("id",id).single();if(readError){alert(readError.message);return;}const question=prompt("Edit question text:",q.question);if(question===null)return;const explanation=prompt("Edit explanation:",q.explanation||"");if(explanation===null)return;const {error}=await sb.from("nursing_questions").update({question,explanation}).eq("id",id);if(error)alert("Update failed: "+error.message);else{await loadSharedQuestions();await loadAdminQuestions();}}
+async function deleteQuestion(id){if(!currentAdmin||!confirm("Delete this question permanently?"))return;const {error}=await sb.from("nursing_questions").delete().eq("id",id);$("uploadMessage").textContent=error?error.message:"Question deleted.";await loadSharedQuestions();await loadAdminQuestions();}
+async function publishQuestion(q){const {error}=await sb.from("nursing_questions").insert(q);if(error)throw error;await loadSharedQuestions();await loadAdminQuestions();}
+let questions=[...demoQuestions], progress=(()=>{try{return JSON.parse(localStorage.getItem("neh-progress")||"{}")||{};}catch(e){console.warn("Saved progress could not be read:",e);return {};}})(), mockTimer=null, mockSeconds=600, mockSet=[], mockAnswers={};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("neh-progress",JSON.stringify(progress));renderStats()}
+function answeredIds(){return Object.keys(progress)}
+function renderStats(){let ids=answeredIds(),correct=ids.filter(id=>progress[id].correct).length;let totalAvailable=questionCatalog.reduce((n,x)=>n+Number(x.question_count||0),0);if(!totalAvailable)totalAvailable=questions.length;$("totalStat").textContent=totalAvailable;$("answeredStat").textContent=ids.length;$("accuracyStat").textContent=(ids.length?Math.round(correct/ids.length*100):0)+"%";$("pAnswered").textContent=ids.length;$("pCorrect").textContent=correct;$("pAccuracy").textContent=(ids.length?Math.round(correct/ids.length*100):0)+"%";$("pRemaining").textContent=Math.max(0,totalAvailable-ids.length);renderSubjectProgress()}
+async function requireStudentAccount(){if(currentAdmin)return true;if(!sb){showPage("account");return false;}const {data:{user}}=await sb.auth.getUser();if(user)return true;showPage("account");return false;}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hide",p.id!==name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="admin")checkAdmin();if(name==="account")refreshStudentAccount();if(name==="practice")renderQuestions();if(name==="study")backToStudySubjects();if(name==="mock")loadStudentMockExams();if(name==="progress")renderStats();window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("adminNav").addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hide",p.id!=="admin"));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="admin"));checkAdmin();window.scrollTo({top:0,behavior:"smooth"});},true);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{const page=b.dataset.page;if(page==="admin"){showPage("admin");return;}showPage(page);}));
+function renderYears(){
+ let years=[...new Set(questionCatalog.map(x=>String(x.year)).filter(y=>y!=="2026"))].sort((a,b)=>Number(a)-Number(b));
+ if(!years.length) years=[...new Set(questions.map(q=>String(q.year)).filter(y=>y!=="2026"))].sort((a,b)=>Number(a)-Number(b));
+ const makeCards=()=>years.map(y=>{
+  let rows=questionCatalog.filter(x=>String(x.year)===y),count=rows.reduce((n,x)=>n+Number(x.question_count||0),0);
+  if(!count)count=questions.filter(q=>String(q.year)===y).length;
+  let freeYear=Number(y)>=2015&&Number(y)<=2020;
+  let locked=!studentHasPremiumAccess&&!currentAdmin&&!freeYear;
+  let label=locked?'🔒 PREMIUM · Unlock required':(freeYear&&!studentHasPremiumAccess&&!currentAdmin?'AVAILABLE · rest Premium':'Full category available');
+  let lockMark=locked?'<span class="category-lock" aria-label="Locked premium category">🔒 PREMIUM</span>':(freeYear&&!studentHasPremiumAccess&&!currentAdmin?'<span class="category-free">AVAILABLE</span>':'<span class="category-free">AVAILABLE</span>');
+  return '<div class="year-card" onclick="filterYear('+Number(y)+')"><div class="category-card-top"><strong>'+esc(y)+'</strong>'+lockMark+'</div><small>'+count+' uploaded questions · '+label+'</small><div class="bar"><i style="width:'+(count?100:0)+'%"></i></div></div>';
+ }).join("")||'<div class="empty">No published question categories yet.</div>';
+ const pediatricRows=questionCatalog.filter(x=>Number(x.year)===2026&&x.subject==="Pediatric Question Bank");
+ let pediatricCount=pediatricRows.reduce((n,x)=>n+Number(x.question_count||0),0);
+ if(!pediatricCount)pediatricCount=questions.filter(q=>Number(q.year)===2026&&q.subject==="Pediatric Question Bank").length;
+ const medicalRows=questionCatalog.filter(x=>Number(x.year)===2026&&x.subject==="Medical Surgical Question Bank");
+ let medicalCount=medicalRows.reduce((n,x)=>n+Number(x.question_count||0),0);
+ if(!medicalCount)medicalCount=questions.filter(q=>Number(q.year)===2026&&q.subject==="Medical Surgical Question Bank").length;
+ const pediatricUnlimited=portalStudentVerified||currentAdmin;
+ const medicalUnlimited=portalStudentVerified||studentHasPremiumAccess||currentAdmin;
+ const pediatricCard='<div class="year-card" onclick="filterSpecialBank(\'Pediatric Question Bank\')"><div class="category-card-top"><strong style="font-size:25px">Pediatric Question Bank</strong>'+(pediatricUnlimited?'<span class="category-free">UNLIMITED</span>':'<span class="category-lock">🔒 PORTAL ONLY</span>')+'</div><small>'+pediatricCount+' uploaded questions · '+(pediatricUnlimited?'Student Portal verified access':'Available to verified Student Portal students')+'</small><div class="bar"><i style="width:'+(pediatricCount?100:0)+'%"></i></div></div>';
+ const medicalCard='<div class="year-card" onclick="filterSpecialBank(\'Medical Surgical Question Bank\')"><div class="category-card-top"><strong style="font-size:25px">Medical Surgical Question Bank</strong>'+(medicalUnlimited?'<span class="category-free">UNLIMITED</span>':'<span class="category-lock">🔒 PREMIUM / PORTAL</span>')+'</div><small>'+medicalCount+' uploaded questions · '+(medicalUnlimited?'Student Portal / Premium access':'Available to Premium or verified Portal students')+'</small><div class="bar"><i style="width:'+(medicalCount?100:0)+'%"></i></div></div>';
+ $("yearGrid").innerHTML=makeCards()+pediatricCard+medicalCard;
+ $("practiceYearGrid").innerHTML=makeCards()+pediatricCard+medicalCard;
+ $("yearFilter").innerHTML='<option value="all">All questions in this category</option>'+years.map(y=>'<option value="'+esc(y)+'">'+esc(y)+'</option>').join("");
+ let subjects=[...new Set(questionCatalog.map(x=>x.subject).filter(Boolean))].sort();
+ $("subjectFilter").innerHTML='<option value="all">All subjects</option>'+subjects.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
+}
+async function filterSpecialBank(subject){
+ if(!await requireStudentAccount())return;
+ showPage("practice");
+ $("practiceQuestionArea").classList.remove("hide");
+ $("practiceCategoryTitle").textContent=subject;
+ $("yearFilter").value="2026";
+ $("subjectFilter").value=subject;
+ $("searchBox").value="";
+ renderQuestions();
+}
+async function filterYear(y){
+ if(!await requireStudentAccount())return;
+ const freeYear=Number(y)>=2015&&Number(y)<=2020;
+ if(!studentHasPremiumAccess&&!currentAdmin&&!freeYear){showPage("account");return;}
+ showPage("practice");
+ $("practiceQuestionArea").classList.remove("hide");
+ $("practiceCategoryTitle").textContent=String(y)+" Question Category";
+ $("yearFilter").value=String(y);
+ $("subjectFilter").value="all";
+ $("searchBox").value="";
+ renderQuestions();
+}
+function backToPracticeCategories(){
+ $("practiceQuestionArea").classList.add("hide");
+ $("questionList").innerHTML="";
+}
+let practiceSelections={};
+function renderQuestions(){
+ let year=$("yearFilter").value,subject=$("subjectFilter").value,term=$("searchBox").value.toLowerCase();
+ const pediatricSelected=subject==="Pediatric Question Bank";
+ const medicalSelected=subject==="Medical Surgical Question Bank";
+ const specialAllowed=pediatricSelected
+  ?(portalStudentVerified||currentAdmin)
+  :(portalStudentVerified||studentHasPremiumAccess||currentAdmin);
+ if((pediatricSelected||medicalSelected)&&!specialAllowed){
+  const message=pediatricSelected
+   ?"This question bank is available only to students verified through the Nursing Student Portal."
+   :"This question bank requires an active Premium subscription or Student Portal verification.";
+  $("questionList").innerHTML='<article class="question"><div class="qmeta">SPECIALIZED QUESTION BANK</div><h3>🔒 Access required</h3><p class="muted">'+message+'</p><button class="btn primary" onclick="showPage(\'account\')">Open student account</button></article>';
+  return;
+ }
+ let list=questions.filter(q=>(year==="all"||String(q.year)===year)&&(subject==="all"||q.subject===subject)&&(q.question.toLowerCase().includes(term)||q.subject.toLowerCase().includes(term)));
+ let selectedYear=year==="all"?null:Number(year);
+ let hasLockedRemainder=!studentHasPremiumAccess&&!currentAdmin&&((selectedYear!==null&&selectedYear>=2015&&selectedYear<=2020&&questions.some(q=>Number(q.year)===selectedYear))||(year==="all"&&questions.some(q=>Number(q.year)>=2015&&Number(q.year)<=2020)));
+ let lockedYears=questionCatalog.filter(x=>(year==="all"||String(x.year)===year)&&(subject==="all"||x.subject===subject)&&(!term||String(x.subject).toLowerCase().includes(term)||String(x.year).includes(term))&&(!studentHasPremiumAccess&&!currentAdmin&&(Number(x.year)<2015||Number(x.year)>2020)));
+ let html=lockedYears.map(x=>'<article class="question"><div class="qmeta">'+esc(x.year)+' · '+esc(x.subject)+'</div><h3>🔒 Premium category</h3><p>'+Number(x.question_count||0)+' questions are available with Premium.</p><button class="btn primary" onclick="showPage(\'account\')">Unlock with Premium</button></article>').join("");
+ if(hasLockedRemainder) html+='<article class="question"><h3>🔒 Remaining questions are Premium</h3><p class="muted">Free questions are available in this year. Subscribe to continue with the rest.</p><button class="btn primary" onclick="showPage(\'account\')">Unlock with Premium</button></article>';
+ html+=list.map(q=>{
+  let submitted=!!progress[q.id]?.submitted,selected=practiceSelections[q.id]??progress[q.id]?.selected;
+  return '<article class="question" data-question-id="'+esc(q.id)+'"><div class="qmeta">'+q.year+' · '+esc(q.subject)+'</div><h3>'+esc(q.question)+'</h3><div>'+q.options.map((o,i)=>'<button class="option'+(submitted?(i===Number(q.answer)?' correct':(selected===i?' wrong':'')):'')+'" onclick="selectPracticeAnswer(\''+q.id+'\','+i+',this)">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'</div>'+(submitted?'<div class="explanation">'+esc(q.explanation||"No explanation has been added yet.")+'</div>':'')+'<div class="answer-actions"><button class="btn primary" '+(selected===undefined?'disabled':'')+' onclick="submitPracticeAnswer(\''+q.id+'\',this)">'+(submitted?'Submit again':'Submit answer')+'</button></div></article>';
+ }).join("");
+ $("questionList").innerHTML=html||'<div class="empty">No questions found for this filter.</div>';
+}
+function selectPracticeAnswer(id,index,btn){practiceSelections[id]=index;let card=btn.closest(".question");card.querySelectorAll(".option").forEach((b,i)=>b.style.outline=i===index?"2px solid var(--green)":"");let submit=card.querySelector(".answer-actions button");if(submit)submit.disabled=false;let label=card.querySelector(".answer-actions span");if(label)label.textContent="Your selected answer: "+String.fromCharCode(65+index)}
+function submitPracticeAnswer(id,btn){let q=questions.find(x=>String(x.id)===String(id));if(!q||practiceSelections[id]===undefined)return;let selected=practiceSelections[id],correct=selected===Number(q.answer);progress[id]={correct,selected,submitted:true};save();renderQuestions()}
+["yearFilter","subjectFilter","searchBox"].forEach(id=>$(id).addEventListener("input",renderQuestions));
+$("qYear").innerHTML=Array.from({length:12},(_,i)=>`<option value="${2015+i}">${2015+i}</option>`).join("");
+ $("qSubject").insertAdjacentHTML("beforeend",'<option value="Pediatric Question Bank">Pediatric Question Bank (Student Portal only)</option><option value="Medical Surgical Question Bank">Medical Surgical Question Bank (Premium / Student Portal)</option>');
+$("adminSignIn").addEventListener("click",async()=>{if(!sb){$("adminMessage").textContent="Connect Supabase first. Follow SUPABASE_SETUP.md.";return;}const {error}=await sb.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});$("adminMessage").textContent=error?error.message:"Signed in.";await checkAdmin();});
+$("adminSignOut").addEventListener("click",async()=>{await sb.auth.signOut();currentAdmin=null;updateAdminUI();});
+$("saveQuestion").addEventListener("click",async()=>{if(!currentAdmin)return;const options=[0,1,2,3].map(i=>$(`opt${i}`).value.trim());if(!$("qText").value.trim()||options.some(x=>!x)){ $("uploadMessage").textContent="Enter the question and all four options.";return;}try{await publishQuestion({year:Number($("qYear").value),subject:$("qSubject").value,topic:"",question:$("qText").value.trim(),options,answer:Number($("qAnswer").value),explanation:$("qExplanation").value.trim(),is_premium:$("qPremium").checked,published:true});$("uploadMessage").textContent="Question published to all students.";["qText","opt0","opt1","opt2","opt3","qExplanation"].forEach(id=>$(id).value="");}catch(e){$("uploadMessage").textContent="Upload failed: "+e.message;}});
+$("adminJson").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const message=$("uploadMessage");
+ const input=e.target;
+ const button=$("saveQuestion");
+ if(!currentAdmin){message.textContent="Please sign in as administrator before importing JSON.";input.value="";return;}
+ try{
+  message.textContent="Reading and validating JSON file…";
+  const parsed=JSON.parse(await file.text());
+  if(!Array.isArray(parsed)||parsed.length===0)throw Error("JSON must be a non-empty array.");
+  const rows=parsed.map((q,index)=>{
+   if(!q||!String(q.question||"").trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>!String(o??"").trim())||!Number.isInteger(Number(q.answer))||Number(q.answer)<0||Number(q.answer)>3||!Number.isInteger(Number(q.year))||Number(q.year)<=0||!String(q.subject||"").trim()){
+    throw Error("Question "+(index+1)+" is invalid. Each item needs year, subject, question, four non-empty options, and answer index 0–3.");
+   }
+   return {year:Number(q.year),subject:String(q.subject).trim(),topic:String(q.topic||""),question:String(q.question).trim(),options:q.options.map(String),answer:Number(q.answer),explanation:String(q.explanation||""),is_premium:!!q.is_premium,published:true};
+  });
+  if(!sb)throw Error("Database connection is unavailable.");
+  input.disabled=true;
+  if(button)button.disabled=true;
+  const batchSize=200;
+  let uploaded=0;
+  for(let start=0;start<rows.length;start+=batchSize){
+   const batch=rows.slice(start,start+batchSize);
+   message.textContent="Uploading questions "+(start+1)+"–"+(start+batch.length)+" of "+rows.length+"…";
+   const {error}=await sb.from("nursing_questions").insert(batch);
+   if(error)throw Error("Stopped after "+uploaded+" questions were uploaded. "+error.message);
+   uploaded+=batch.length;
+  }
+  message.textContent="Successfully imported "+uploaded+" questions. Refreshing the question bank…";
+  await loadSharedQuestions();
+  await loadAdminQuestions();
+  message.textContent="Successfully imported all "+uploaded+" questions.";
+ }catch(err){
+  message.textContent="Import failed: "+(err.message||"Please try again.");
+ }finally{
+  input.disabled=false;
+  if(button)button.disabled=false;
+  input.value="";
+ }
+});
+
+let pendingMockQuestions = [];
+
+$("previewMockUpload").addEventListener("click", async () => {
+  const file = $("mockJsonFile").files[0];
+  const message = $("mockUploadMessage");
+  const preview = $("mockUploadPreview");
+
+  try {
+    if (!file) throw Error("Please choose an exam JSON file.");
+
+    const parsed = JSON.parse(await file.text());
+    const arr = Array.isArray(parsed) ? parsed : parsed.questions;
+
+    if (!Array.isArray(arr) || arr.length === 0) {
+      throw Error("JSON must contain a non-empty questions array.");
+    }
+
+    arr.forEach((q, i) => {
+      if (!q.question || !Array.isArray(q.options) ||
+          q.options.length !== 4 ||
+          !Number.isInteger(Number(q.answer)) ||
+          Number(q.answer) < 0 || Number(q.answer) > 3) {
+        throw Error("Question " + (i + 1) +
+          " must have a question, four options, and answer index 0–3.");
+      }
+    });
+
+    pendingMockQuestions = arr;
+    message.textContent = "Exam checked successfully!";
+    preview.innerHTML = `<p><b>${arr.length} questions found.</b></p>` +
+      arr.slice(0, 3).map((q, i) =>
+        `<div class="question"><b>Question ${i + 1}</b>
+        <p>${esc(q.question)}</p>
+        <p class="muted">Correct answer: ${String.fromCharCode(65 + Number(q.answer))}</p></div>`
+      ).join("") +
+      (arr.length > 3 ? `<p class="muted">And ${arr.length - 3} more questions.</p>` : "");
+
+  } catch (e) {
+    pendingMockQuestions = [];
+    message.textContent = "Preview failed: " + e.message;
+    preview.innerHTML = "";
+  }
+});
+
+$("publishMockUpload").addEventListener("click", async () => {
+  const message = $("mockUploadMessage");
+
+  try {
+    if (!currentAdmin) throw Error("Please sign in as administrator.");
+    if (!pendingMockQuestions.length) throw Error("Preview a valid JSON file first.");
+
+    const title = $("mockTitle").value.trim();
+    const duration = Number($("mockDuration").value);
+
+    if (!title) throw Error("Enter the exam title.");
+    if (!Number.isInteger(duration) || duration < 1) {
+      throw Error("Enter a valid duration in minutes.");
+    }
+
+    const { error } = await sb.from("nursing_mock_exams").insert({
+      title,
+      description: $("mockDescription").value.trim(),
+      duration_minutes: duration,
+      questions: pendingMockQuestions,
+      is_premium: $("mockPremium").checked,
+      published: true
+    });
+
+    if (error) throw error;
+
+    message.textContent = "Practice exam published successfully!";
+    $("mockTitle").value = "";
+    $("mockDescription").value = "";
+    $("mockJsonFile").value = "";
+    $("mockPremium").checked = true;
+    $("mockUploadPreview").innerHTML = "";
+    pendingMockQuestions = [];
+    await loadAdminMockExams();
+
+  } catch (e) {
+    message.textContent = "Publish failed: " + e.message;
+  }
+});
+
+async function loadAdminMockExams() {
+  if (!currentAdmin) return;
+
+  const { data, error } = await sb
+    .from("nursing_mock_exams")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("adminMockList").textContent = error.message;
+    return;
+  }
+
+  $("adminMockList").innerHTML = (data || []).map(exam =>
+    `<div class="question">
+      <b>${esc(exam.title)}</b>
+      <p class="muted">${exam.duration_minutes} minutes · ${exam.questions.length} questions · ${exam.is_premium ? "PREMIUM" : "FREE"} · ${exam.published ? "Published" : "Unpublished"}</p>
+      <button class="btn" onclick="toggleMockExam(${exam.id},${!exam.published})">${exam.published ? "Unpublish" : "Publish"}</button>
+      <button class="btn" onclick="deleteMockExam(${exam.id})">Delete</button>
+    </div>`
+  ).join("") || "No practice exams uploaded yet.";
+}
+let studentMockExams = [];
+let studentExamState = null;
+let studentExamTimer = null;
+
+async function loadStudentMockExams(){
+ const list=$("studentMockList");
+ if(!await requireStudentAccount()){list.innerHTML='<div class="empty">Create a student account or sign in to access free and premium mock exams.</div>';return;}
+ // Re-check the approved subscription whenever the Mock Exam page is opened.
+ // This prevents a student who was approved while already signed in from seeing
+ // the old locked/free-only exam list.
+ if(currentAdmin){
+  studentHasPremiumAccess=true;
+ }else{
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){list.innerHTML='<div class="empty">Please sign in to view your mock exams.</div>';return;}
+  const {data:profile,error:profileError}=await sb.from("student_profiles").select("premium_expires_at,portal_student_id,portal_verified_at").eq("user_id",user.id).maybeSingle();
+  if(profileError){list.textContent="Could not verify premium access: "+profileError.message;return;}
+  const portalVerified=!!(profile?.portal_student_id && profile?.portal_verified_at);
+  const paidPremium=!!(profile?.premium_expires_at && new Date(profile.premium_expires_at)>new Date());
+  studentHasPremiumAccess=portalVerified||paidPremium;
+ }
+ let catalogData=[];
+ if(!studentHasPremiumAccess){
+  const catalog=await sb.rpc("get_mock_exam_catalog");
+  if(!catalog.error)catalogData=catalog.data||[];
+  else console.warn("Mock exam catalog could not load:",catalog.error);
+ }
+ let exams=[];
+ const query=sb.from("nursing_mock_exams").select("id,title,description,duration_minutes,questions,is_premium").eq("published",true).order("created_at",{ascending:false});
+ const result=studentHasPremiumAccess?await query:await query.eq("is_premium",false);
+ if(result.error){list.textContent="Could not load exams: "+result.error.message;return;}
+ exams=result.data||[];studentMockExams=exams;
+ let html=exams.map(e=>'<div class="question"><h3>'+esc(e.title)+'</h3><p>'+esc(e.description||"")+'</p><p>'+e.questions.length+' questions · '+e.duration_minutes+' minutes · '+(e.is_premium?"Premium":"Free")+'</p><button class="btn primary" onclick="startPublishedExam(\''+e.id+'\')">Start exam</button></div>').join("");
+ if(!studentHasPremiumAccess) html+=catalogData.filter(e=>e.is_premium).map(e=>'<div class="question"><h3>🔒 '+esc(e.title)+'</h3><p>'+esc(e.description||"Premium practice exam")+'</p><p>Premium exam · '+e.duration_minutes+' minutes</p><button class="btn primary" onclick="showPage(\'account\')">Unlock with Premium</button></div>').join("");
+ list.innerHTML=html||'<div class="empty">No published practice exams yet.</div>';
+}
+async function startPublishedExam(id) {
+  if(!await requireStudentAccount())return;
+  const message=$("studentExamMessage");
+  if(message)message.textContent="Opening exam…";
+
+  // Fetch the selected published exam directly. Do not depend on a possibly
+  // stale in-memory list after account or subscription refreshes.
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){showPage("account");return;}
+  const {data:profile,error:profileError}=await sb.from("student_profiles").select("full_name,phone_number,premium_expires_at,portal_student_id,portal_verified_at").eq("user_id",user.id).maybeSingle();
+  if(profileError){
+    if(message)message.textContent="Could not verify your student account: "+profileError.message;
+    return;
+  }
+  const portalVerified=!!(profile?.portal_student_id && profile?.portal_verified_at);
+  const paidPremium=!!(profile?.premium_expires_at && new Date(profile.premium_expires_at)>new Date());
+  studentHasPremiumAccess=portalVerified||paidPremium;
+
+  const {data:exam,error:examError}=await sb.from("nursing_mock_exams")
+    .select("id,title,description,duration_minutes,questions,is_premium")
+    .eq("id",id).eq("published",true).maybeSingle();
+  if(examError){
+    if(message)message.textContent="Could not open this exam: "+examError.message;
+    return;
+  }
+  if(!exam){
+    if(message)message.textContent="This published exam is not available. Please return to the Mock Exam list and refresh it.";
+    return;
+  }
+  if(exam.is_premium && !studentHasPremiumAccess){
+    if(message)message.textContent="This exam requires an active Premium subscription.";
+    showPage("account");
+    return;
+  }
+  if(!Array.isArray(exam.questions) || exam.questions.length===0){
+    if(message)message.textContent="This exam has no questions uploaded. Please contact the administrator.";
+    return;
+  }
+  studentMockExams=studentMockExams.filter(e=>e.id!==exam.id).concat(exam);
+
+  clearInterval(studentExamTimer);
+
+  const studentName = $("studentExamName").value.trim() || profile?.full_name || user.user_metadata?.full_name || "";
+  const studentId = $("studentExamId").value.trim() || profile?.phone_number || user.user_metadata?.phone_number || user.id;
+  if (!studentName) {
+    const message=$("studentExamMessage");
+    if(message)message.textContent="Please enter your full name before starting the exam.";
+    $("studentExamName").focus();
+    return;
+  }
+  $("studentExamName").value=studentName;
+  $("studentExamId").value=studentId;
+  if(message)message.textContent="";
+
+  studentExamState = {
+    exam,
+    studentName,
+    studentId,
+    answers: {},
+    seconds: exam.duration_minutes * 60,
+    finished: false,
+    saved: false
+  };
+
+  drawPublishedExam();
+  $("studentMockRunner").scrollIntoView({behavior:"smooth",block:"start"});
+
+  studentExamTimer = setInterval(() => {
+    if (!studentExamState || studentExamState.finished) return;
+
+    studentExamState.seconds--;
+
+    const timer = $("publishedTimer");
+    if (timer) {
+      const s = studentExamState.seconds;
+      timer.textContent = Math.floor(s / 60) + ":" +
+        String(s % 60).padStart(2, "0");
+    }
+
+    if (studentExamState.seconds <= 0) {
+      finishPublishedExam();
+    }
+  }, 1000);
+}
+
+function drawPublishedExam() {
+  const exam = studentExamState.exam;
+
+  $("studentMockRunner").innerHTML =
+    `<div class="question">
+      <h3>${esc(exam.title)}</h3>
+      <p>Time remaining: <b id="publishedTimer">${Math.floor(studentExamState.seconds / 60)}:${String(studentExamState.seconds % 60).padStart(2, "0")}</b></p>
+      <p class="muted">You can change your answers before submitting.</p>
+    </div>` +
+    exam.questions.map((q, i) => {
+      const selected = studentExamState.answers[i];
+
+      return `<article class="question">
+        <div class="qmeta">Question ${i + 1} of ${exam.questions.length}</div>
+        <h3>${esc(q.question)}</h3>
+        ${q.options.map((option, j) =>
+          `<button class="option"
+            ${studentExamState.finished ? "disabled" : ""}
+            style="${selected === j ? "outline:2px solid var(--green)" : ""}"
+            onclick="choosePublishedAnswer(${i},${j})">
+            ${String.fromCharCode(65 + j)}. ${esc(option)}
+          </button>`
+        ).join("")}
+        ${studentExamState.finished ?
+          `<div class="explanation">
+            <b>Correct answer: ${String.fromCharCode(65 + Number(q.answer))}</b>
+            <br>${esc(q.explanation || "No explanation available.")}
+          </div>` : ""}
+      </article>`;
+    }).join("") +
+    (studentExamState.finished
+      ? `<h3>Exam submitted. Your score: ${exam.questions.filter((q, i) => studentExamState.answers[i] === Number(q.answer)).length}/${exam.questions.length}</h3>`
+      : `<button class="btn primary" onclick="finishPublishedExam()">Submit exam</button>`);
+}
+
+function choosePublishedAnswer(questionIndex, optionIndex) {
+  if (!studentExamState || studentExamState.finished) return;
+
+  studentExamState.answers[questionIndex] = optionIndex;
+  drawPublishedExam();
+}
+
+async function finishPublishedExam() {
+  if (!studentExamState || studentExamState.finished) return;
+
+  studentExamState.finished = true;
+  clearInterval(studentExamTimer);
+  drawPublishedExam();
+
+  const exam = studentExamState.exam;
+  const total = exam.questions.length;
+  const score = exam.questions.filter((q, i) => studentExamState.answers[i] === Number(q.answer)).length;
+  const answers = exam.questions.map((q, i) => ({ question: q.question, selected: studentExamState.answers[i] ?? null, correct: Number(q.answer), is_correct: studentExamState.answers[i] === Number(q.answer) }));
+  const { error } = await sb.from("nursing_mock_exam_results").insert({
+    exam_id: exam.id,
+    exam_title: exam.title,
+    student_name: studentExamState.studentName,
+    student_id: studentExamState.studentId,
+    score,
+    total_questions: total,
+    percentage: Math.round((score / total) * 100),
+    answers
+  });
+  const notice = document.createElement("p");
+  notice.className = "muted";
+  notice.textContent = error ? "Your exam is submitted, but the result could not be saved: " + error.message : "Your result has been saved successfully.";
+  $("studentMockRunner").appendChild(notice);
+  studentExamState.saved = !error;
+}
+async function loadAdminMockResults() {
+  if (!currentAdmin) return;
+  const target = $("adminMockResults");
+  const { data, error } = await sb.from("nursing_mock_exam_results").select("id,exam_title,student_name,student_id,score,total_questions,percentage,completed_at").order("completed_at", { ascending: false }).limit(500);
+  if (error) { target.textContent = "Could not load results: " + error.message; return; }
+  target.innerHTML = (data || []).map(r => `<div class="question"><b>${esc(r.student_name)} · ${esc(r.student_id)}</b><p>${esc(r.exam_title)} — <strong>${r.score}/${r.total_questions} (${r.percentage}%)</strong></p><p class="muted">${new Date(r.completed_at).toLocaleString()}</p></div>`).join("") || '<div class="empty">No completed published mock exams yet.</div>';
+}
+
+async function toggleMockExam(id, publish) {
+  if (!currentAdmin) return;
+
+  const { error } = await sb
+    .from("nursing_mock_exams")
+    .update({ published: publish })
+    .eq("id", id);
+
+  if (error) alert(error.message);
+  else await loadAdminMockExams();
+}
+
+async function deleteMockExam(id) {
+  if (!currentAdmin || !confirm("Delete this practice exam?")) return;
+
+  const { error } = await sb
+    .from("nursing_mock_exams")
+    .delete()
+    .eq("id", id);
+
+  if (error) alert(error.message);
+  else await loadAdminMockExams();
+}function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+
+let activeStudySubject = "";
+let editingStudyMaterialId = null;
+const STUDY_BUCKET = "nursing-study-materials";
+function openStudySubject(subject){
+ activeStudySubject=subject;
+ $("studySubjectGrid").classList.add("hide");
+ $("studySubjectArea").classList.remove("hide");
+ $("studySubjectTitle").textContent=({Fundamentals:"Fundamentals of Nursing", "Medical-Surgical":"Medical-Surgical Nursing", Pediatrics:"Pediatric Nursing", "Maternal Health":"Maternal Health Nursing"})[subject]||subject;
+ loadStudyMaterials(subject);
+}
+function backToStudySubjects(){
+ activeStudySubject="";
+ $("studySubjectArea").classList.add("hide");
+ $("studySubjectGrid").classList.remove("hide");
+}
+async function initStudyPdfReader(containerId,url){
+ const host=$(containerId);
+ if(!host)return;
+ // Render PDF pages with PDF.js in the page itself, so Android never navigates to the file URL.
+ host.style.cssText="width:100%;max-width:100%;overflow-x:hidden;overflow-y:visible";
+ host.innerHTML='<div class="study-pdf-pages" style="display:flex;flex-direction:column;flex-wrap:nowrap;gap:14px;align-items:stretch;width:100%;max-width:100%;overflow-x:hidden;overflow-y:visible;touch-action:pan-y"><div class="empty">Loading pages for online reading…</div></div>';
+ const pages=host.querySelector(".study-pdf-pages");
+ try{
+  if(!window.pdfjsLib)throw new Error("PDF reader library did not load. Refresh and try again.");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const task=pdfjsLib.getDocument({url:String(url),disableAutoFetch:false,disableStream:false});
+  const pdf=await task.promise;
+  pages.innerHTML="";
+  const width=Math.max(280,Math.min(host.clientWidth||window.innerWidth-40,1000));
+  for(let n=1;n<=pdf.numPages;n++){
+   const page=await pdf.getPage(n);
+   const base=page.getViewport({scale:1});
+   const viewport=page.getViewport({scale:width/base.width});
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.floor(viewport.width*devicePixelRatio);
+   canvas.height=Math.floor(viewport.height*devicePixelRatio);
+   canvas.style.cssText="display:block;flex:0 0 auto;width:100%;max-width:100%;height:auto;object-fit:contain;background:white;border-radius:5px;box-shadow:0 2px 12px #0003";
+   const ctx=canvas.getContext("2d");
+   await page.render({canvasContext:ctx,viewport,transform:devicePixelRatio!==1?[devicePixelRatio,0,0,devicePixelRatio,0,0]:null}).promise;
+   pages.appendChild(canvas);
+  }
+ }catch(error){
+  pages.innerHTML='<div class="empty">Could not display this PDF online: '+esc(error?.message||"Please try again.")+'</div>';
+ }
+}
+async function initStudyPptReader(containerId,url){
+ const host=$(containerId);
+ if(!host)return;
+ host.innerHTML='<div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:8px 0 12px"><span style="margin-right:auto;font-size:13px;color:var(--muted,#9aa)">Zoom</span><button type="button" id="study-ppt-zoom-out" aria-label="Zoom out" style="padding:8px 14px">−</button><span id="study-ppt-zoom-value" style="min-width:48px;text-align:center;font-weight:700">100%</span><button type="button" id="study-ppt-zoom-in" aria-label="Zoom in" style="padding:8px 14px">+</button><button type="button" id="study-ppt-zoom-reset" style="padding:8px 12px">Reset</button></div><div class="empty" id="study-ppt-status">Opening PowerPoint…</div><div id="study-ppt-slides" style="display:block;width:100%;min-height:320px;overflow-x:hidden;overflow-y:visible;background:#f2f4f5;padding:8px;border-radius:8px;touch-action:pan-y pinch-zoom"></div>';
+ try{
+  if(!window.PPTXjs||!window.PPTXjs.PptxViewer)throw new Error("PowerPoint reader library did not load. Refresh and try again.");
+  const viewer=new window.PPTXjs.PptxViewer("#study-ppt-slides",{
+   mode:"list",
+   scale:0.73,
+   mediaProcess:false,
+   keyboard:false,
+   slideshow:{autoplay:false,loop:false,random:false,transition:"none",transitionDuration:0}
+  });
+  viewer.on("progress",event=>{
+   const status=$("study-ppt-status");
+   if(status)status.textContent=event?.total?"Loading slides… "+Math.round((event.loaded||0)/event.total*100)+"%":"Loading slides…";
+  });
+  viewer.on("error",event=>console.error("PowerPoint reader error:",event?.error||event));
+  await viewer.load(url);
+  const status=$("study-ppt-status");
+  if(status)status.remove();
+  const slides=$("study-ppt-slides");
+  if(!slides)return;
+  let zoom=1;
+  const applyManualZoom=()=>{
+   const nodes=Array.from(slides.children).filter(el=>el.nodeType===1);
+   nodes.forEach(el=>{
+    el.style.transform=zoom===1?"":"scale("+zoom+")";
+    el.style.transformOrigin="top center";
+   });
+   const label=$("study-ppt-zoom-value");
+   if(label)label.textContent=Math.round(zoom*100)+"%";
+  };
+  $("study-ppt-zoom-in").onclick=()=>{zoom=Math.min(2,Math.round((zoom+0.1)*100)/100);applyManualZoom();};
+  $("study-ppt-zoom-out").onclick=()=>{zoom=Math.max(0.5,Math.round((zoom-0.1)*100)/100);applyManualZoom();};
+  $("study-ppt-zoom-reset").onclick=()=>{zoom=1;applyManualZoom();};
+ }catch(error){
+  host.innerHTML='<div class="empty">Could not display this PowerPoint vertically. '+esc(error.message||"Please try again.")+'</div>';
+  console.error("PowerPoint reader error:",error);
+ }
+}
+async function loadStudyMaterials(subject){
+ const target=$("studyMaterialList");
+ if(!sb){target.innerHTML='<div class="empty">Study materials service is unavailable.</div>';return;}
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){target.innerHTML='<div class="empty">Please sign in to your student account to read study materials.</div><button class="btn primary" onclick="showPage(\'account\')">Sign in</button>';return;}
+ target.innerHTML='<div class="empty">Loading materials…</div>';
+ const {data,error}=await sb.from("nursing_study_materials").select("id,subject,title,material_type,created_at").eq("subject",subject).order("created_at",{ascending:false});
+ if(error){target.innerHTML='<div class="empty">Could not load study materials. Please contact the administrator.</div>';console.error("Study materials load error:",error);return;}
+ if(!data||!data.length){target.innerHTML='<div class="empty">No study materials have been published for this subject yet.</div>';return;}
+ target.innerHTML='<div class="eyebrow">Choose a material to read</div>'+data.map(item=>{
+  const adminActions=currentAdmin?'<button class="btn" onclick="editStudyMaterial(\''+item.id+'\')">Edit</button> <button class="btn" onclick="deleteStudyMaterial(\''+item.id+'\')">Delete</button>':"";
+  return '<article class="question"><div class="qmeta">'+(item.material_type==="pdf"?"PDF RESOURCE":item.material_type==="ppt"?"POWERPOINT PRESENTATION":"WRITTEN NOTE")+'</div><h3>'+esc(item.title)+'</h3><div class="toolbar"><button class="btn primary" onclick="openStudyMaterial(\''+item.id+'\')">'+(item.material_type==="pdf"?"Read PDF":item.material_type==="ppt"?"Read PowerPoint":"Read note")+'</button>'+adminActions+'</div></article>';
+ }).join("");
+}
+async function openStudyMaterial(id){
+ const target=$("studyMaterialList");
+ target.innerHTML='<div class="empty">Opening material…</div>';
+ const {data:item,error}=await sb.from("nursing_study_materials").select("id,subject,title,material_type,content,file_path").eq("id",id).single();
+ if(error||!item){target.innerHTML='<div class="empty">Could not open this material. Please try again.</div><button class="btn" onclick="loadStudyMaterials(\''+currentStudySubject+'\')">Back to materials</button>';return;}
+ let body="";
+ let signedUrl="";
+ if((item.material_type==="pdf"||item.material_type==="ppt")&&item.file_path){
+  const {data:signedData,error:signedError}=await sb.storage.from(STUDY_BUCKET).createSignedUrl(item.file_path,3600,{download:false});
+  signedUrl=signedData?.signedUrl||"";
+  if(signedUrl)body='<div id="study-pdf-selected" class="study-pdf-reader"><div class="empty">Opening file…</div></div><p class="muted" style="font-size:12px">Online reading only · scroll to read all pages.</p>';
+  else body='<div class="empty">This file could not be opened. '+esc(signedError?.message||"Please try again.")+'</div>';
+ }else body='<div class="explanation" style="white-space:pre-wrap">'+esc(item.content||"")+'</div>';
+ target.innerHTML='<div class="toolbar"><button class="btn" onclick="loadStudyMaterials(\''+item.subject+'\')">← Back to materials</button></div><article class="question"><div class="qmeta">'+(item.material_type==="pdf"?"PDF RESOURCE":item.material_type==="ppt"?"POWERPOINT PRESENTATION":"WRITTEN NOTE")+'</div><h3>'+esc(item.title)+'</h3>'+body+'</article>';
+ if(item.material_type==="pdf"&&signedUrl)initStudyPdfReader("study-pdf-selected",signedUrl);
+ if(item.material_type==="ppt"&&signedUrl){
+  if(/\.(ppt|pptx)(?:$|[?#])/i.test(item.file_path))initStudyPptReader("study-pdf-selected",signedUrl);
+  else initStudyPdfReader("study-pdf-selected",signedUrl);
+ }
+}
+async function loadAdminStudyMaterials(){
+ if(!currentAdmin||!sb)return;
+ const target=$("adminStudyMaterialList");
+ const {data,error}=await sb.from("nursing_study_materials").select("id,subject,title,material_type,created_at").order("created_at",{ascending:false});
+ if(error){target.textContent="Could not load study materials: "+error.message;return;}
+ target.innerHTML=(data||[]).map(item=>'<div class="question"><b>'+esc(item.subject)+' · '+(item.material_type==="pdf"?"PDF":item.material_type==="ppt"?"PowerPoint":"Written note")+'</b><p>'+esc(item.title)+'</p><button class="btn" onclick="editStudyMaterial(\''+item.id+'\')">Edit</button> <button class="btn" onclick="deleteStudyMaterial(\''+item.id+'\')">Delete</button></div>').join("")||'<div class="empty">No study materials published yet.</div>';
+}
+function clearStudyMaterialForm(){
+ editingStudyMaterialId=null;
+ $("studyMaterialTitle").value="";
+ $("studyMaterialContent").value="";
+ $("studyMaterialFile").value="";
+ if($("studyPptOriginalFile"))$("studyPptOriginalFile").value="";
+ if($("studyPptOriginalWrap"))$("studyPptOriginalWrap").classList.add("hide");
+ $("studyMaterialFileLabel").textContent="Choose PDF file";
+ $("studyMaterialType").value="note";
+ $("studyMaterialSubject").value="Fundamentals";
+ $("saveStudyMaterial").textContent="Publish material";
+ $("studyMaterialAdminMessage").textContent="";
+}
+async function editStudyMaterial(id){
+ if(!currentAdmin)return;
+ const {data,error}=await sb.from("nursing_study_materials").select("*").eq("id",id).single();
+ if(error){$("studyMaterialAdminMessage").textContent=error.message;return;}
+ editingStudyMaterialId=id;
+ $("studyMaterialSubject").value=data.subject;
+ $("studyMaterialTitle").value=data.title;
+ $("studyMaterialType").value=data.material_type;
+ $("studyMaterialContent").value=data.content||"";
+ $("studyMaterialFile").value="";
+ $("saveStudyMaterial").textContent="Save changes";
+ $("studyMaterialAdminMessage").textContent="Editing: "+data.title+". For a PDF, choose a new file only if you want to replace it.";
+ $("studyMaterialTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function deleteStudyMaterial(id){
+ if(!currentAdmin||!confirm("Delete this study material?"))return;
+ const {data,error:readError}=await sb.from("nursing_study_materials").select("file_path").eq("id",id).single();
+ if(readError){$("studyMaterialAdminMessage").textContent=readError.message;return;}
+ const {error}=await sb.from("nursing_study_materials").delete().eq("id",id);
+ if(error){$("studyMaterialAdminMessage").textContent="Delete failed: "+error.message;return;}
+ if(data?.file_path)await sb.storage.from(STUDY_BUCKET).remove([data.file_path,data.file_path+".original"]);
+ $("studyMaterialAdminMessage").textContent="Study material deleted.";
+ await loadAdminStudyMaterials();
+ if(activeStudySubject)await loadStudyMaterials(activeStudySubject);
+}
+async function saveStudyMaterial(){
+ if(!currentAdmin)return;
+ const subject=$("studyMaterialSubject").value;
+ const title=$("studyMaterialTitle").value.trim();
+ const type=$("studyMaterialType").value;
+ const content=$("studyMaterialContent").value.trim();
+ const file=$("studyMaterialFile").files[0];
+ const originalPpt=$("studyPptOriginalFile")?.files[0]||null;
+ const msg=$("studyMaterialAdminMessage");
+ if(!title){msg.textContent="Enter a title for this material.";return;}
+ if(type==="note"&&!content){msg.textContent="Write the note before publishing.";return;}
+ if(type==="pdf"&&!file&&!editingStudyMaterialId){msg.textContent="Choose a PDF file.";return;}
+ if(type==="ppt"&&(!file||!originalPpt)){msg.textContent="Choose both the converted PDF and the original PowerPoint file.";return;}
+ const isPdf=file&&(file.type==="application/pdf"||/\\.pdf$/i.test(file.name));
+ const isPpt=originalPpt&&(originalPpt.type==="application/vnd.ms-powerpoint"||originalPpt.type==="application/vnd.openxmlformats-officedocument.presentationml.presentation"||/\\.(ppt|pptx)$/i.test(originalPpt.name));
+ if((type==="pdf"||type==="ppt")&&file&&(!isPdf||file.size>30*1024*1024)){msg.textContent="Choose the converted PDF under 30 MB.";return;}
+ if(type==="ppt"&&(!isPpt||originalPpt.size>30*1024*1024)){msg.textContent="Choose a valid original PPT/PPTX file under 30 MB.";return;}
+ if(type!=="ppt"&&originalPpt){msg.textContent="Choose PowerPoint as the material type to upload an original presentation.";return;}
+ if(type==="note"&&file){msg.textContent="Remove the selected file or choose a document type.";return;}
+ const button=$("saveStudyMaterial");button.disabled=true;msg.textContent="Saving study material…";
+ try{
+  let oldPath=null;
+  if(editingStudyMaterialId){
+   const {data:old}=await sb.from("nursing_study_materials").select("file_path").eq("id",editingStudyMaterialId).single();
+   oldPath=old?.file_path||null;
+  }
+  let filePath=(type==="pdf"||type==="ppt")?oldPath:null;
+  let originalPptPath=null;
+  if((type==="pdf"||type==="ppt")&&file){
+   filePath=currentAdmin.id+"/"+crypto.randomUUID()+".pdf";
+   const upload=await sb.storage.from(STUDY_BUCKET).upload(filePath,file,{contentType:"application/pdf",upsert:false});
+   if(upload.error)throw upload.error;
+   if(type==="ppt"&&originalPpt){
+    originalPptPath=filePath+".original";
+    const originalUpload=await sb.storage.from(STUDY_BUCKET).upload(originalPptPath,originalPpt,{contentType:originalPpt.type||"application/vnd.openxmlformats-officedocument.presentationml.presentation",upsert:false});
+    if(originalUpload.error)throw originalUpload.error;
+   }
+  }
+  const payload={subject,title,material_type:type,content:type==="note"?content:null,file_path:filePath,updated_at:new Date().toISOString()};
+  const result=editingStudyMaterialId
+   ? await sb.from("nursing_study_materials").update(payload).eq("id",editingStudyMaterialId)
+   : await sb.from("nursing_study_materials").insert(payload);
+  if(result.error)throw result.error;
+  if(oldPath&&oldPath!==filePath)await sb.storage.from(STUDY_BUCKET).remove([oldPath,oldPath+".original"]);
+  msg.textContent=editingStudyMaterialId?"Study material updated successfully.":"Study material published successfully.";
+  clearStudyMaterialForm();
+  await loadAdminStudyMaterials();
+  if(activeStudySubject)await loadStudyMaterials(activeStudySubject);
+ }catch(error){msg.textContent="Could not save material: "+(error.message||"Please try again.");}
+ finally{button.disabled=false;}
+}
+$("studyMaterialType")?.addEventListener("change",()=>{
+ const ppt=$("studyMaterialType").value==="ppt";
+ $("studyPptOriginalWrap")?.classList.toggle("hide",!ppt);
+ $("studyMaterialFileLabel").textContent=ppt?"Choose the converted PDF (students read this vertically)":"Choose PDF file";
+ $("studyMaterialFile").accept="application/pdf,.pdf";
+});
+$("saveStudyMaterial")?.addEventListener("click",saveStudyMaterial);
+$("cancelStudyMaterialEdit")?.addEventListener("click",clearStudyMaterialForm);
+
+async function askNursingTutor(){
+ const question=$("tutorQuestion").value.trim();
+ const status=$("tutorStatus"), answer=$("tutorAnswer"), button=$("askTutor");
+ if(!question){status.textContent="Please enter a question first.";return;}
+ if(question.length>4000){status.textContent="Please keep your question under 4,000 characters.";return;}
+ button.disabled=true;button.textContent="Thinking…";status.textContent="The Nursing Tutor is preparing your answer…";answer.classList.add("hide");answer.textContent="";
+ try{
+  const {data,error}=await sb.functions.invoke("nursing-tutor",{body:{question}});
+  if(error)throw error;
+  if(data && data.error)throw Error(data.error);
+  if(!data||!data.answer)throw Error("The tutor service returned no answer. Please try again.");
+  answer.textContent=data.answer;answer.classList.remove("hide");status.textContent="Answer generated. Check important clinical details against your course materials and local protocols.";
+ }catch(e){
+  let detail=e.message||"Please try again.";
+  try{
+   if(e.context && typeof e.context.clone==="function"){
+    const response=e.context.clone();
+    const raw=await response.text();
+    if(raw){
+     try{
+      const payload=JSON.parse(raw);
+      detail=payload.error||payload.message||raw;
+     }catch(_){detail=raw;}
+    }
+   }
+  }catch(_){}
+  status.textContent="Tutor could not respond: "+detail;
+ }
+ finally{button.disabled=false;button.textContent="Ask Nursing Tutor";}
+}
+if($("askTutor"))$("askTutor").addEventListener("click",askNursingTutor);
+if($("clearTutor"))$("clearTutor").addEventListener("click",()=>{$("tutorQuestion").value="";$("tutorAnswer").textContent="";$("tutorAnswer").classList.add("hide");$("tutorStatus").textContent="";});
+
+
+async function refreshStudentAccount(){
+ if(!sb)return;
+ const {data:{user}}=await sb.auth.getUser();
+ const logged=!!user;
+ $("studentLoggedOut").classList.toggle("hide",logged);
+ $("studentLoggedIn").classList.toggle("hide",!logged);
+ if(!logged){
+  studentHasPremiumAccess=false;
+  portalStudentVerified=false;
+  await loadSharedQuestions();
+  await loadStudentMockExams();
+  return;
+ }
+ const {data:profile}=await sb.from("student_profiles").select("full_name,premium_expires_at,portal_student_id,portal_verified_at").eq("user_id",user.id).maybeSingle();
+  const studentName=profile?.full_name||user.user_metadata?.full_name||user.email||"Student";
+  $("studentWelcome").textContent="Welcome, "+studentName;
+ const portalVerified=!!(profile?.portal_student_id && profile?.portal_verified_at);
+ portalStudentVerified=portalVerified;
+ const paidPremium=!!(profile?.premium_expires_at && new Date(profile.premium_expires_at)>new Date());
+ const active=portalVerified||paidPremium;
+ studentHasPremiumAccess=active;
+ await loadSharedQuestions();
+ await loadStudentMockExams();
+ $("premiumStatus").textContent=portalVerified?"Permanent Premium access (Student Portal verified)":active?"Premium access active":"Free account";
+ $("premiumExpiry").textContent=portalVerified?"Verified Student ID: "+esc(profile.portal_student_id)+" · Permanent access":paidPremium?"Expires: "+new Date(profile.premium_expires_at).toLocaleString():"Premium access begins after payment approval or Student Portal verification.";
+ $("portalStudentId").disabled=portalVerified;
+ $("portalStudentPassword").disabled=portalVerified;
+ $("verifyPortalStudent").disabled=portalVerified;
+ $("portalVerificationMessage").textContent=portalVerified?"Your Student Portal account is already verified. Permanent Premium access is active.":"";
+ const {data:settings}=await sb.from("cbe_payment_settings").select("account_name,phone_number,instructions").eq("id",true).maybeSingle();
+ $("cbePaymentDetails").textContent=settings?.phone_number?"CBE Birr: "+settings.phone_number+" | Account: "+settings.account_name+" | "+(settings.instructions||""):"Admin has not configured CBE Birr details yet.";
+ const {data:requests}=await sb.from("premium_payment_requests").select("plan_days,amount_etb,transaction_reference,status,admin_note").order("created_at",{ascending:false});
+ $("myPaymentRequests").innerHTML=(requests||[]).map(p=>'<div class="question"><b>'+p.plan_days+' days · '+p.amount_etb+' ETB</b><p>'+esc(p.transaction_reference)+' · '+esc(p.status)+'</p><p>'+esc(p.admin_note||"")+'</p></div>').join("")||"No payment requests yet.";
+}
+async function loadCbeAdmin(){
+ if(!currentAdmin)return;
+ const {data:settings}=await sb.from("cbe_payment_settings").select("*").eq("id",true).maybeSingle();
+ if(settings){$("cbeAccountName").value=settings.account_name||"";$("cbePhoneNumber").value=settings.phone_number||"";$("cbeInstructions").value=settings.instructions||"";}
+ const {data,error}=await sb.from("premium_payment_requests").select("id,user_id,plan_days,amount_etb,transaction_reference,status,screenshot_path").order("created_at",{ascending:false}).limit(100);
+ if(error){$("adminPaymentRequests").textContent=error.message;return;}
+ const rows=[];
+ for(const p of (data||[])){
+  let proof="";
+  if(p.screenshot_path){
+   const signed=await sb.storage.from("payment-proofs").createSignedUrl(p.screenshot_path,300);
+   if(signed.data?.signedUrl)proof='<p><a href="'+signed.data.signedUrl+'" target="_blank" rel="noopener">View payment screenshot</a></p>';
+   else proof='<p>Screenshot could not be opened.</p>';
+  }else proof='<p>No screenshot uploaded.</p>';
+  rows.push('<div class="question"><b>'+p.plan_days+' days · '+p.amount_etb+' ETB</b><p>Student account: '+esc(p.user_id)+'</p><p>Reference: '+esc(p.transaction_reference)+' · '+esc(p.status)+'</p>'+proof+(p.status==="pending"?'<button class="btn primary" onclick="reviewStudentPayment(\''+p.id+'\',true)">Approve</button> <button class="btn" onclick="reviewStudentPayment(\''+p.id+'\',false)">Reject</button>':'')+'</div>');
+ }
+ $("adminPaymentRequests").innerHTML=rows.join("")||"No payment requests yet.";
+}
+async function reviewStudentPayment(id,approve){
+ if(!currentAdmin)return;
+ const note=prompt(approve?"Optional approval note":"Reason for rejection");
+ if(note===null)return;
+ const {error}=await sb.rpc("admin_review_payment",{p_payment_id:id,p_approve:approve,p_note:note});
+ if(error){alert(error.message);return;}
+ await loadCbeAdmin();
+}
+function normalizeStudentPhone(value){
+ let phone=value.replace(/[\s()-]/g,"");
+ if(phone.startsWith("00"))phone="+"+phone.slice(2);
+ if(phone.startsWith("09")||phone.startsWith("07"))phone="+251"+phone.slice(1);
+ else if(phone.startsWith("251"))phone="+"+phone;
+ else if(phone.startsWith("9")||phone.startsWith("7"))phone="+251"+phone;
+ return phone;
+}
+function studentLoginEmail(phone){
+ const digits=phone.replace(/\D/g,"");
+ return "student."+digits+"@phone-login.example";
+}
+$("studentRegister").addEventListener("click",async()=>{
+ const full_name=$("studentName").value.trim(),phone_number=normalizeStudentPhone($("studentPhone").value.trim()),password=$("studentPassword").value;
+ const msg=$("studentAuthMessage");
+ if(!sb){msg.textContent="Account service is unavailable. Please try again later.";return;}
+ if(!full_name||!(phone_number.length===13 && phone_number.startsWith("+251") && (phone_number[4]==="9" || phone_number[4]==="7") && /^\d{8}$/.test(phone_number.slice(5)))||password.length<6){msg.textContent="Enter your full name, a valid Ethiopian mobile number, and a password of at least 6 characters.";return;}
+ const email=studentLoginEmail(phone_number);
+ const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name,phone_number}}});
+ msg.textContent=error?error.message:(data.session?"Account created and signed in.":"Account created. Please check that email confirmation is disabled in Supabase, then sign in using your phone number and password.");
+ if(data.session)await refreshStudentAccount();
+});
+$("studentSignIn").addEventListener("click",async()=>{
+ const phone=normalizeStudentPhone($("studentPhone").value.trim()),password=$("studentPassword").value;
+ const msg=$("studentAuthMessage");
+ if(!sb){msg.textContent="Account service is unavailable. Please try again later.";return;}
+ if(!(phone.length===13 && phone.startsWith("+251") && (phone[4]==="9" || phone[4]==="7") && /^\d{8}$/.test(phone.slice(5)))||!password){msg.textContent="Enter your Ethiopian phone number and password.";return;}
+ const {error}=await sb.auth.signInWithPassword({email:studentLoginEmail(phone),password});
+ msg.textContent=error?error.message:"Signed in successfully.";
+ if(!error)await refreshStudentAccount();
+});
+$("verifyPortalStudent").addEventListener("click",async()=>{
+ const studentId=$("portalStudentId").value.trim();
+ const password=$("portalStudentPassword").value;
+ const message=$("portalVerificationMessage");
+ const button=$("verifyPortalStudent");
+ if(!/^[0-9]{1,30}$/.test(studentId)||!password){message.textContent="Enter your Student Portal ID and password.";return;}
+ button.disabled=true;
+ message.textContent="Checking your Student Portal account...";
+ try{
+  const {data,error}=await sb.functions.invoke("verify-student-portal",{body:{studentId,password}});
+  if(error)throw error;
+  if(!data||!data.success)throw new Error(data?.error||"Verification failed. Please try again.");
+  $("portalStudentPassword").value="";
+  message.textContent=data.message||"Verification successful.";
+  await refreshStudentAccount();
+ }catch(error){
+  let detail=error.message||"Please try again.";
+  try{
+   if(error.context&&typeof error.context.clone==="function"){
+    const raw=await error.context.clone().text();
+    if(raw){const payload=JSON.parse(raw);detail=payload.error||payload.message||raw;}
+   }
+  }catch(_){}
+  message.textContent="Verification failed: "+detail;
+ }finally{
+  button.disabled=false;
+ }
+});
+$("studentSignOut").addEventListener("click",async()=>{await sb.auth.signOut();await refreshStudentAccount();});
+$("submitPayment").addEventListener("click",async()=>{
+ const {data:{user}}=await sb.auth.getUser(),days=Number($("premiumPlan").value),amount=({7:100,30:200,90:400})[days],transaction_reference=$("paymentReference").value.trim(),file=$("paymentScreenshot").files[0];
+ if(!user){$("paymentMessage").textContent="Please sign in first.";return;}
+ if(!transaction_reference){$("paymentMessage").textContent="Enter the CBE Birr transaction reference.";return;}
+ if(!file){$("paymentMessage").textContent="Please upload your payment screenshot.";return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){$("paymentMessage").textContent="Choose a JPG, PNG or WebP image under 5 MB.";return;}
+ $("submitPayment").disabled=true;$("paymentMessage").textContent="Uploading screenshot...";
+ const path=user.id+"/"+crypto.randomUUID()+"."+({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[file.type]);
+ const upload=await sb.storage.from("payment-proofs").upload(path,file,{contentType:file.type,upsert:false});
+ if(upload.error){$("paymentMessage").textContent="Screenshot upload failed: "+upload.error.message;$("submitPayment").disabled=false;return;}
+ const {error}=await sb.from("premium_payment_requests").insert({user_id:user.id,plan_days:days,amount_etb:amount,transaction_reference,screenshot_path:path});
+ $("paymentMessage").textContent=error?"Payment request failed: "+error.message:"Payment proof submitted. Admin will review your screenshot and transaction reference.";
+ $("submitPayment").disabled=false;
+ if(!error){$("paymentReference").value="";$("paymentScreenshot").value="";await refreshStudentAccount();}
+});
+$("saveCbeSettings").addEventListener("click",async()=>{
+ if(!currentAdmin)return;
+ const {error}=await sb.from("cbe_payment_settings").upsert({id:true,account_name:$("cbeAccountName").value.trim(),phone_number:$("cbePhoneNumber").value.trim(),instructions:$("cbeInstructions").value.trim(),updated_at:new Date().toISOString()});
+ $("cbeAdminMessage").textContent=error?error.message:"CBE Birr details saved.";
+});
+
+function renderSubjectProgress(){let subjects=["Fundamentals","Medical-Surgical","Maternal Health","Pediatrics","Public Health"];$("subjectProgress").innerHTML=subjects.map(s=>{let qs=questions.filter(q=>q.subject===s),done=qs.filter(q=>progress[q.id]).length,pct=qs.length?Math.round(done/qs.length*100):0;return `<div class="progress-row"><span>${s}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join("")}
+let mockFinished=false;
+async function startMock(){if(!await requireStudentAccount())return;clearInterval(mockTimer);const eligible=questions.filter(q=>studentHasPremiumAccess||[2015,2017].includes(Number(q.year)));if(eligible.length<10){$("mockArea").innerHTML='<div class="empty">At least 10 free questions from 2015 and 2017 are needed to start a free mock exam.</div>';return;}mockSet=[...eligible].sort(()=>Math.random()-.5).slice(0,10);mockAnswers={};mockFinished=false;mockSeconds=600;$("mockScore").textContent="—";$("mockCount").textContent="0/"+mockSet.length;drawTimer();$("mockArea").innerHTML=mockSet.length?mockSet.map((q,i)=>`<article class="question" data-mock-id="${esc(q.id)}"><div class="qmeta">Question ${i+1} of ${mockSet.length} · ${esc(q.subject)}</div><h3>${esc(q.question)}</h3>${q.options.map((o,j)=>`<button class="option" onclick="mockAnswer('${q.id}',${j})">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join("")}<div class="explanation hide"></div></article>`).join("")+(mockSet.length?'<div class="answer-actions"><button class="btn primary" id="submitMock" onclick="finishMock()">Submit mock exam</button></div>':''):'<div class="empty">Import questions before starting a mock exam.</div>';if(mockSet.length)mockTimer=setInterval(()=>{mockSeconds--;drawTimer();if(mockSeconds<=0)finishMock()},1000)}
+function drawTimer(){$("timer").textContent=Math.floor(mockSeconds/60)+":"+String(mockSeconds%60).padStart(2,"0")}
+function mockAnswer(id,i){if(mockFinished||mockAnswers[id]!==undefined)return;mockAnswers[id]=i;$("mockCount").textContent=Object.keys(mockAnswers).length+"/"+mockSet.length;let card=$("mockArea").querySelector('[data-mock-id="'+CSS.escape(String(id))+'"]');if(card)card.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===i)b.style.outline="2px solid var(--green)"});}
+function finishMock(){if(mockFinished||!mockSet.length)return;mockFinished=true;clearInterval(mockTimer);let score=mockSet.filter(q=>mockAnswers[q.id]===Number(q.answer)).length;$("mockScore").textContent=score+"/"+mockSet.length;mockSet.forEach(q=>{let selected=mockAnswers[q.id];if(selected!==undefined)progress[q.id]={correct:selected===Number(q.answer),selected,submitted:true};let card=$("mockArea").querySelector('[data-mock-id="'+CSS.escape(String(q.id))+'"]');if(!card)return;card.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===Number(q.answer))b.classList.add("correct");else if(selected===j)b.classList.add("wrong")});let ex=card.querySelector(".explanation");ex.classList.remove("hide");ex.innerHTML=`<b class="${selected===Number(q.answer)?"feedback-good":"feedback-bad"}">${selected===Number(q.answer)?"Correct!":selected===undefined?"Not answered.":"Incorrect."}</b><br><b>Correct answer: ${String.fromCharCode(65+Number(q.answer))}. ${esc(q.options[Number(q.answer)])}</b><br>${esc(q.explanation||"No explanation has been added yet.")}`});$("mockArea").querySelectorAll(".option").forEach(b=>b.disabled=true);let submit=$("submitMock");if(submit){submit.disabled=true;submit.textContent="Exam submitted — review your answers below";}save()}
+$("startMock").addEventListener("click",startMock);$("resetProgress").addEventListener("click",()=>{if(confirm("Reset all progress saved on this device?")){progress={};save();renderStats()}});
+
+// Light/dark appearance preference. This only changes presentation and local preference.
+function applyTheme(theme){
+ const chosen=theme==="light"?"light":"dark";
+ document.documentElement.dataset.theme=chosen;
+ const toggle=$("themeToggle");
+ if(toggle){toggle.textContent=chosen==="light"?"🌙 Dark":"☀️ Light";toggle.setAttribute("aria-label",chosen==="light"?"Switch to dark mode":"Switch to light mode");}
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute("content",chosen==="light"?"#ffffff":"#073b2c");
+}
+(function initTheme(){
+ let saved="dark";
+ try{const value=localStorage.getItem("neh-theme");if(value==="light"||value==="dark")saved=value;}catch(e){}
+ applyTheme(saved);
+ const toggle=$("themeToggle");
+ if(toggle)toggle.addEventListener("click",()=>{
+  const next=document.documentElement.dataset.theme==="light"?"dark":"light";
+  applyTheme(next);
+  try{localStorage.setItem("neh-theme",next);}catch(e){}
+ });
+})();
+\nrenderYears();renderStats();
+if(sb)sb.auth.onAuthStateChange(()=>setTimeout(()=>refreshStudentAccount(),0));
+if(!sb){$("adminMessage").textContent="Administrator system is not connected yet. Complete the Supabase setup instructions.";} else {checkAdmin();loadSharedQuestions();}
+</script>
+</body></html>
