@@ -298,6 +298,61 @@ a{color:var(--green2)}
 :root[data-theme="dark"] .about-copy .muted{color:#D8E0EA}
 :root[data-theme="dark"] .about-promise{background:#29384A;color:#F7F5EF}
 @media(max-width:600px){.about-content{flex-direction:column;text-align:center;padding:22px 16px;gap:16px}.about-portrait{width:126px;height:126px}.about-heading{padding:15px 16px}}
+
+/* Consistent readable question styling across Practice and Mock Exams */
+.page .question h3,
+.page .mock-question-card h3{
+ font-weight:800!important;
+ color:#142B4A!important;
+ line-height:1.55;
+}
+.page .question .option,
+.page .mock-question-card .option{
+ font-weight:800!important;
+ color:#142B4A!important;
+ background:#EAF0F8!important;
+ border:1px solid #C7D5E7!important;
+ border-radius:12px;
+}
+.page .question .option:hover:not(:disabled),
+.page .mock-question-card .option:hover:not(:disabled){
+ background:#DDE7F3!important;border-color:#D4AF37!important;
+}
+.page .question .option.correct,
+.page .mock-question-card .option.correct{
+ background:#E8F2EA!important;border-color:#A9C5AE!important;color:#244B2B!important;
+}
+.page .question .option.wrong,
+.page .mock-question-card .option.wrong{
+ background:#F7ECEA!important;border-color:#D8B2AC!important;color:#71372F!important;
+}
+.page .question .option.selected,
+.page .mock-question-card .option.selected{
+ background:#DDE7F3!important;border:2px solid #142B4A!important;color:#142B4A!important;
+}
+:root[data-theme="dark"] .page .question h3,
+:root[data-theme="dark"] .page .mock-question-card h3{color:#D4AF37!important}
+:root[data-theme="dark"] .page .question .option,
+:root[data-theme="dark"] .page .mock-question-card .option{
+ background:#142B4A!important;color:#F7F5EF!important;border-color:#526985!important;
+}
+:root[data-theme="dark"] .page .question .option:hover:not(:disabled),
+:root[data-theme="dark"] .page .mock-question-card .option:hover:not(:disabled){
+ background:#203B5C!important;border-color:#D4AF37!important;
+}
+:root[data-theme="dark"] .page .question .option.correct,
+:root[data-theme="dark"] .page .mock-question-card .option.correct{
+ background:#20372C!important;border-color:#71977A!important;color:#E2F1E4!important;
+}
+:root[data-theme="dark"] .page .question .option.wrong,
+:root[data-theme="dark"] .page .mock-question-card .option.wrong{
+ background:#3A292B!important;border-color:#B77D75!important;color:#F8E4E0!important;
+}
+:root[data-theme="dark"] .page .question .option.selected,
+:root[data-theme="dark"] .page .mock-question-card .option.selected{
+ background:#24364B!important;color:#F7F5EF!important;border-color:#D4AF37!important;
+}
+
 </style>
 </head>
 <body>
@@ -504,6 +559,7 @@ function answeredIds(){return Object.keys(progress)}
 function renderStats(){let ids=answeredIds(),correct=ids.filter(id=>progress[id].correct).length;let totalAvailable=questionCatalog.reduce((n,x)=>n+Number(x.question_count||0),0);if(!totalAvailable)totalAvailable=questions.length;$("totalStat").textContent=totalAvailable;$("answeredStat").textContent=ids.length;$("accuracyStat").textContent=(ids.length?Math.round(correct/ids.length*100):0)+"%";$("pAnswered").textContent=ids.length;$("pCorrect").textContent=correct;$("pAccuracy").textContent=(ids.length?Math.round(correct/ids.length*100):0)+"%";$("pRemaining").textContent=Math.max(0,totalAvailable-ids.length);renderSubjectProgress()}
 async function requireStudentAccount(){if(currentAdmin)return true;if(!sb){showPage("account");return false;}const {data:{user}}=await sb.auth.getUser();if(user)return true;showPage("account");return false;}
 function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hide",p.id!==name));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="admin")checkAdmin();if(name==="account")refreshStudentAccount();if(name==="practice")renderQuestions();if(name==="study")backToStudySubjects();if(name==="mock")loadStudentMockExams();if(name==="progress")renderStats();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelector('nav button[data-page="about"]').addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();showPage("about");},true);
 document.getElementById("adminNav").addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hide",p.id!=="admin"));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page==="admin"));checkAdmin();window.scrollTo({top:0,behavior:"smooth"});},true);
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{const page=b.dataset.page;if(page==="admin"){showPage("admin");return;}showPage(page);}));
 function renderYears(){
