@@ -91,6 +91,48 @@ a{color:var(--green2)}
 .preview-ribbon{margin:14px auto 0;padding:10px 14px;border:1px solid #D4AF37;border-radius:12px;background:#142B4A;color:#fff;text-align:center;font-weight:700;letter-spacing:.04em;font-size:12px}
 :root[data-theme="dark"] .preview-ribbon{background:#203750;color:#F7F5EF}
 
+
+/* PREVIEW FIX: remove legacy green surfaces and use the approved navy/gold palette */
+.hero-copy,.profile-card,.panel,.year-card,.stat,.question{
+  background:var(--panel)!important;
+  border-color:var(--line)!important;
+  color:var(--text);
+}
+.hero-copy p,.profile-card p,.panel p,.year-card small,.stat span,.muted{
+  color:var(--muted);
+}
+.hero-copy .eyebrow,.section-head h2,.panel h2,.hero h2 span{
+  color:var(--gold);
+}
+.hero-copy .btn.primary,.btn.primary{
+  background:#142B4A!important;
+  color:#FFFFFF!important;
+  border:1px solid #D4AF37!important;
+}
+.hero-copy .btn.ghost,.btn.ghost{
+  background:transparent!important;
+  color:var(--text)!important;
+  border:1px solid var(--gold)!important;
+}
+:root[data-theme="dark"] .hero-copy .btn.ghost,
+:root[data-theme="dark"] .btn.ghost{color:#F7F5EF!important}
+:root[data-theme="light"] .hero-copy,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .year-card,
+:root[data-theme="light"] .stat,
+:root[data-theme="light"] .question{
+  background:#FFFFFF!important;
+}
+:root[data-theme="dark"] .hero-copy,
+:root[data-theme="dark"] .profile-card,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .year-card,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .question{
+  background:#172A40!important;
+}
+
 </style>
 </head>
 <body>
