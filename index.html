@@ -261,6 +261,22 @@ a{color:var(--green2)}
 :root[data-theme="dark"] .mock-guide p{color:#D8E0EA}
 @media(max-width:600px){.mock-guide{padding:15px}.mock-guide ul{line-height:1.6}}
 
+/* Mock exam navigation and editable answer selection */
+.mock-question-nav{margin:18px 0;padding:16px;background:#FAFAF7;border:1px solid #D9E1EA;border-radius:14px;color:#292929}
+.mock-question-nav>strong{display:block;color:#142B4A;font-weight:800;margin-bottom:10px}
+.mock-nav-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.mock-nav-btn{width:38px;height:38px;border:1px solid #BFCBDA;border-radius:10px;background:#fff;color:#142B4A;font-weight:800}
+.mock-nav-btn.answered{background:#EAF0F8;border:2px solid #142B4A}
+.mock-nav-help{margin:10px 0 0;font-size:13px;color:#526174}
+.mock-question-card{scroll-margin-top:18px}
+.mock-question-card .option{font-weight:700}
+.mock-question-card .option.selected{background:#EAF0F8!important;border:2px solid #142B4A!important;color:#142B4A!important;outline:none!important}
+:root[data-theme="dark"] .mock-question-nav{background:#202B38;color:#F7F5EF;border-color:#465365}
+:root[data-theme="dark"] .mock-question-nav>strong{color:#D4AF37}
+:root[data-theme="dark"] .mock-nav-btn{background:#172A40;color:#F7F5EF;border-color:#526985}
+:root[data-theme="dark"] .mock-nav-btn.answered{background:#29415E;border:2px solid #D4AF37}
+:root[data-theme="dark"] .mock-nav-help{color:#D8E0EA}
+:root[data-theme="dark"] .mock-question-card .option.selected{background:#24364B!important;color:#F7F5EF!important;border-color:#D4AF37!important}
 </style>
 </head>
 <body>
@@ -1335,9 +1351,25 @@ $("saveCbeSettings").addEventListener("click",async()=>{
 
 function renderSubjectProgress(){let subjects=["Fundamentals","Medical-Surgical","Maternal Health","Pediatrics","Public Health"];$("subjectProgress").innerHTML=subjects.map(s=>{let qs=questions.filter(q=>q.subject===s),done=qs.filter(q=>progress[q.id]).length,pct=qs.length?Math.round(done/qs.length*100):0;return `<div class="progress-row"><span>${s}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>`}).join("")}
 let mockFinished=false;
-async function startMock(){if(!await requireStudentAccount())return;clearInterval(mockTimer);const eligible=questions.filter(q=>studentHasPremiumAccess||[2015,2017].includes(Number(q.year)));if(eligible.length<10){$("mockArea").innerHTML='<div class="empty">At least 10 free questions from 2015 and 2017 are needed to start a free mock exam.</div>';return;}mockSet=[...eligible].sort(()=>Math.random()-.5).slice(0,10);mockAnswers={};mockFinished=false;mockSeconds=600;$("mockScore").textContent="—";$("mockCount").textContent="0/"+mockSet.length;drawTimer();$("mockArea").innerHTML=mockSet.length?mockSet.map((q,i)=>`<article class="question" data-mock-id="${esc(q.id)}"><div class="qmeta">Question ${i+1} of ${mockSet.length} · ${esc(q.subject)}</div><h3>${esc(q.question)}</h3>${q.options.map((o,j)=>`<button class="option" onclick="mockAnswer('${q.id}',${j})">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join("")}<div class="explanation hide"></div></article>`).join("")+(mockSet.length?'<div class="answer-actions"><button class="btn primary" id="submitMock" onclick="finishMock()">Submit mock exam</button></div>':''):'<div class="empty">Import questions before starting a mock exam.</div>';if(mockSet.length)mockTimer=setInterval(()=>{mockSeconds--;drawTimer();if(mockSeconds<=0)finishMock()},1000)}
+async function startMock(){
+if(!await requireStudentAccount())return;clearInterval(mockTimer);
+const eligible=questions.filter(q=>studentHasPremiumAccess||[2015,2017].includes(Number(q.year)));
+if(eligible.length<10){$("mockArea").innerHTML='<div class="empty">At least 10 free questions from 2015 and 2017 are needed to start a free mock exam.</div>';return;}
+mockSet=[...eligible].sort(()=>Math.random()-.5).slice(0,10);mockAnswers={};mockFinished=false;mockSeconds=600;
+$("mockScore").textContent="—";$("mockCount").textContent="0/"+mockSet.length;drawTimer();
+let html='<div class="mock-question-nav"><strong>Go to question</strong><div class="mock-nav-buttons">';
+mockSet.forEach((q,i)=>{html+='<button type="button" class="mock-nav-btn" id="mockNav'+i+'" onclick="mockGoToQuestion('+i+')" aria-label="Go to question '+(i+1)+'">'+(i+1)+'</button>';});
+html+='</div><p class="mock-nav-help">Filled numbers show answered questions. You can change an answer before submitting.</p></div>';
+mockSet.forEach((q,i)=>{html+='<article class="question mock-question-card" id="mockQuestion'+i+'" data-mock-id="'+esc(q.id)+'"><div class="qmeta">Question '+(i+1)+' of '+mockSet.length+' · '+esc(q.subject)+'</div><h3>'+esc(q.question)+'</h3>';
+q.options.forEach((o,j)=>{html+='<button type="button" class="option" aria-pressed="false" onclick="mockAnswer(\''+String(q.id).replace(/\\/g,"\\\\").replace(/\'/g,"\\\'")+'\','+j+')">'+String.fromCharCode(65+j)+'. '+esc(o)+'</button>';});
+html+='<div class="explanation hide"></div></article>';});
+html+='<div class="answer-actions"><button class="btn primary" id="submitMock" onclick="finishMock()">Submit mock exam</button></div>';
+$("mockArea").innerHTML=html;
+if(mockSet.length)mockTimer=setInterval(()=>{mockSeconds--;drawTimer();if(mockSeconds<=0)finishMock()},1000);
+}
+function mockGoToQuestion(index){const card=$("mockQuestion"+index);if(card)card.scrollIntoView({behavior:"smooth",block:"start"});}
 function drawTimer(){$("timer").textContent=Math.floor(mockSeconds/60)+":"+String(mockSeconds%60).padStart(2,"0")}
-function mockAnswer(id,i){if(mockFinished||mockAnswers[id]!==undefined)return;mockAnswers[id]=i;$("mockCount").textContent=Object.keys(mockAnswers).length+"/"+mockSet.length;let card=$("mockArea").querySelector('[data-mock-id="'+CSS.escape(String(id))+'"]');if(card)card.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===i)b.style.outline="2px solid var(--green)"});}
+function mockAnswer(id,i){if(mockFinished)return;mockAnswers[id]=i;$("mockCount").textContent=Object.keys(mockAnswers).length+"/"+mockSet.length;const questionIndex=mockSet.findIndex(q=>String(q.id)===String(id));let card=$("mockArea").querySelector('[data-mock-id="'+CSS.escape(String(id))+'"]');if(card)card.querySelectorAll(".option").forEach((b,j)=>{b.classList.toggle("selected",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")});const nav=questionIndex>=0?$("mockNav"+questionIndex):null;if(nav)nav.classList.add("answered");}
 function finishMock(){if(mockFinished||!mockSet.length)return;mockFinished=true;clearInterval(mockTimer);let score=mockSet.filter(q=>mockAnswers[q.id]===Number(q.answer)).length;$("mockScore").textContent=score+"/"+mockSet.length;mockSet.forEach(q=>{let selected=mockAnswers[q.id];if(selected!==undefined)progress[q.id]={correct:selected===Number(q.answer),selected,submitted:true};let card=$("mockArea").querySelector('[data-mock-id="'+CSS.escape(String(q.id))+'"]');if(!card)return;card.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===Number(q.answer))b.classList.add("correct");else if(selected===j)b.classList.add("wrong")});let ex=card.querySelector(".explanation");ex.classList.remove("hide");ex.innerHTML=`<b class="${selected===Number(q.answer)?"feedback-good":"feedback-bad"}">${selected===Number(q.answer)?"Correct!":selected===undefined?"Not answered.":"Incorrect."}</b><br><b>Correct answer: ${String.fromCharCode(65+Number(q.answer))}. ${esc(q.options[Number(q.answer)])}</b><br>${esc(q.explanation||"No explanation has been added yet.")}`});$("mockArea").querySelectorAll(".option").forEach(b=>b.disabled=true);let submit=$("submitMock");if(submit){submit.disabled=true;submit.textContent="Exam submitted — review your answers below";}save()}
 $("startMock").addEventListener("click",startMock);$("resetProgress").addEventListener("click",()=>{if(confirm("Reset all progress saved on this device?")){progress={};save();renderStats()}});
 
