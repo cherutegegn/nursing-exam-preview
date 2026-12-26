@@ -277,6 +277,27 @@ a{color:var(--green2)}
 :root[data-theme="dark"] .mock-nav-btn.answered{background:#29415E;border:2px solid #D4AF37}
 :root[data-theme="dark"] .mock-nav-help{color:#D8E0EA}
 :root[data-theme="dark"] .mock-question-card .option.selected{background:#24364B!important;color:#F7F5EF!important;border-color:#D4AF37!important}
+
+/* About Us — navy, champagne gold and soft ivory */
+.about-panel{padding:0!important;overflow:hidden;background:#F7F5EF!important;border:1px solid #D4AF37!important;border-radius:18px!important;color:#292929}
+.about-heading{display:flex;align-items:center;gap:14px;text-align:left;padding:18px 22px;background:#142B4A;border-bottom:4px solid #D4AF37;color:#fff}
+.about-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#D4AF37;color:#142B4A;font-size:25px;font-weight:900}
+.about-heading .eyebrow{color:#E8CD78;letter-spacing:2px;font-weight:800}
+.about-heading h2{margin:3px 0 0;color:#fff;font-weight:800}
+.about-content{display:flex;align-items:center;justify-content:center;gap:28px;padding:28px 24px;text-align:left}
+.about-portrait{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #D4AF37;box-shadow:0 5px 18px #142B4A20}
+.about-copy{max-width:650px}
+.about-copy h3{margin:0 0 5px;color:#142B4A;font-size:1.35rem;font-weight:800}
+.about-copy .credit{color:#9A7418;font-weight:800;letter-spacing:.5px}
+.about-copy .muted{color:#454B54;line-height:1.75}
+.about-promise{display:inline-block;margin-top:8px;padding:9px 16px;border-left:3px solid #D4AF37;background:#EEE9DB;color:#142B4A;font-weight:800;font-style:italic;border-radius:0 10px 10px 0}
+:root[data-theme="dark"] .about-panel{background:#202B38!important;color:#F7F5EF;border-color:#8E773D!important}
+:root[data-theme="dark"] .about-heading{background:#101F33;border-color:#D4AF37}
+:root[data-theme="dark"] .about-copy h3{color:#E8CD78}
+:root[data-theme="dark"] .about-copy .credit{color:#E8CD78}
+:root[data-theme="dark"] .about-copy .muted{color:#D8E0EA}
+:root[data-theme="dark"] .about-promise{background:#29384A;color:#F7F5EF}
+@media(max-width:600px){.about-content{flex-direction:column;text-align:center;padding:22px 16px;gap:16px}.about-portrait{width:126px;height:126px}.about-heading{padding:15px 16px}}
 </style>
 </head>
 <body>
@@ -288,7 +309,7 @@ a{color:var(--green2)}
  </nav>
 </div></header>
 <main class="shell">
-<section id="about" class="page hide"><div class="panel" style="text-align:center"><div class="eyebrow">About Us</div><h2>About this platform</h2><img src="cheru-tegegn.jpg" alt="Cheru Tegegn" style="width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid var(--green);margin:16px auto"><h3>Cheru Tegegn</h3><p class="credit">DEVELOPED AND DESIGNED BY CHERU TEGEGN</p><p class="muted">Nursing Exit Exam Preparations is a learning platform created to help nursing students prepare through practice questions, instant answer checking, detailed explanations and mock examinations.</p></div></section>
+<section id="about" class="page hide"><div class="panel about-panel"><div class="about-heading"><span class="about-icon">✦</span><div><div class="eyebrow">ABOUT US</div><h2>About this platform</h2></div></div><div class="about-content"><img src="cheru-tegegn.jpg" alt="Cheru Tegegn" class="about-portrait"><div class="about-copy"><h3>Cheru Tegegn</h3><p class="credit">DEVELOPED AND DESIGNED BY CHERU TEGEGN</p><p class="muted">Nursing Exit Exam Preparations is a learning platform created to help nursing students prepare through practice questions, instant answer checking, detailed explanations and mock examinations.</p><div class="about-promise">Learn today. Care tomorrow.</div></div></div></div></section>
 <section id="account" class="page hide"><div class="panel"><div class="eyebrow">Student account</div><h2>Register or sign in</h2><div id="studentLoggedOut"><input id="studentName" placeholder="Full name"><input id="studentPhone" placeholder="Phone number"><input id="studentPassword" type="password" placeholder="Password (minimum 6 characters)"><div class="toolbar"><button class="btn primary" id="studentRegister">Create account</button><button class="btn" id="studentSignIn">Sign in</button></div><p id="studentAuthMessage" class="muted"></p></div><div id="studentLoggedIn" class="hide"><p id="studentWelcome"></p><h3 id="premiumStatus">Free account</h3><p id="premiumExpiry" class="muted"></p><div class="question"><h3>Verify Student Portal account</h3><p class="muted">Already an active student in the Nursing Student Portal? Verify with your existing Student ID and Student Portal password to receive permanent Premium access.</p><input id="portalStudentId" inputmode="numeric" autocomplete="username" placeholder="Student Portal ID"><input id="portalStudentPassword" type="password" autocomplete="current-password" placeholder="Student Portal password"><button class="btn primary" id="verifyPortalStudent">Verify Student Portal</button><p id="portalVerificationMessage" class="muted" role="status"></p></div><h3>Unlock full question bank</h3><select id="premiumPlan"><option value="7">7 days — 100 ETB</option><option value="30">30 days — 200 ETB</option><option value="90">90 days — 400 ETB</option></select><p id="cbePaymentDetails" class="muted">CBE Birr details will appear here.</p><input id="paymentReference" placeholder="CBE Birr transaction reference"><label for="paymentScreenshot">Upload payment screenshot (JPG, PNG or WebP)</label><input id="paymentScreenshot" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn primary" id="submitPayment">Submit payment</button><p id="paymentMessage" class="muted"></p><h3>My payment requests</h3><div id="myPaymentRequests"></div><button class="btn" id="studentSignOut">Sign out</button></div></div></section>
 <section id="home" class="page">
  <div class="hero">
