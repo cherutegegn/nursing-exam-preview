@@ -151,6 +151,19 @@ a{color:var(--green2)}
   .brand h1{font-size:17px}
 }
 
+ 
+.home-welcome-panel,.question-day-panel{margin:18px 0;padding:24px}
+.home-welcome-panel h2,.question-day-panel h2{margin:6px 0 10px}
+.home-quick-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.qod-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.qod-option{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:12px;text-align:left}
+.qod-option:focus{outline:2px solid var(--gold);outline-offset:2px}
+.qod-option.correct{border-color:#27845a;background:#e4f4e9;color:#174d32}
+.qod-option.incorrect{border-color:#b83a3a;background:#fae8e8;color:#782626}
+:root[data-theme="dark"] .qod-option.correct{background:#183b2c;color:#d8f5e2}
+:root[data-theme="dark"] .qod-option.incorrect{background:#49272b;color:#ffe0e0}
+@media(max-width:600px){.home-welcome-panel,.question-day-panel{padding:18px}.qod-options{grid-template-columns:1fr}.home-quick-links .btn{flex:1 1 44%}}
+
 </style>
 </head>
 <body>
@@ -171,6 +184,29 @@ a{color:var(--green2)}
    <div class="actions"><button class="btn primary" onclick="showPage('practice')">Start practicing</button><button class="btn ghost" onclick="showPage('mock')">Take mock exam</button></div>
   </div>
   
+ </div>
+ <div class="panel home-welcome-panel">
+  <div class="eyebrow">Your learning space</div>
+  <h2 id="homeWelcomeTitle">Welcome, future nurse!</h2>
+  <p id="homeWelcomeText" class="muted">Your next step toward becoming a confident nurse starts here.</p>
+  <div class="home-quick-links">
+   <button class="btn primary" onclick="showPage('practice')">Practice questions</button>
+   <button class="btn ghost" onclick="showPage('study')">Read study notes</button>
+   <button class="btn ghost" onclick="showPage('mock')">Try a mock exam</button>
+   <button class="btn ghost" onclick="showPage('progress')">View my progress</button>
+  </div>
+ </div>
+ <div class="panel question-day-panel">
+  <div class="eyebrow">Daily challenge</div>
+  <h2>Question of the Day</h2>
+  <p><strong>A patient with suspected hypoglycemia is conscious and able to swallow. What should the nurse do first?</strong></p>
+  <div class="qod-options">
+   <button class="qod-option" onclick="checkDailyAnswer(this,false)">A. Administer regular insulin</button>
+   <button class="qod-option" onclick="checkDailyAnswer(this,true)">B. Give 15 g of fast-acting oral carbohydrate</button>
+   <button class="qod-option" onclick="checkDailyAnswer(this,false)">C. Restrict oral fluids</button>
+   <button class="qod-option" onclick="checkDailyAnswer(this,false)">D. Encourage the patient to exercise</button>
+  </div>
+  <p id="dailyAnswerFeedback" class="muted" aria-live="polite">Choose an answer to check yourself.</p>
  </div>
  <div class="stats">
   <div class="stat"><strong id="totalStat">0</strong><span>Questions available</span></div>
@@ -1045,10 +1081,13 @@ if($("askTutor"))$("askTutor").addEventListener("click",askNursingTutor);
 if($("clearTutor"))$("clearTutor").addEventListener("click",()=>{$("tutorQuestion").value="";$("tutorAnswer").textContent="";$("tutorAnswer").classList.add("hide");$("tutorStatus").textContent="";});
 
 
+function updateHomeWelcome(name){const title=$("homeWelcomeTitle");const detail=$("homeWelcomeText");if(!title||!detail)return;title.textContent=name?"Welcome back, "+name+"!":"Welcome, future nurse!";detail.textContent=name?"Your learning space is ready. Keep building your nursing knowledge one question at a time.":"Your next step toward becoming a confident nurse starts here. Sign in to see your personalized welcome.";}
+function checkDailyAnswer(button,isCorrect){document.querySelectorAll(".qod-option").forEach(b=>{b.disabled=true;if(b===button)b.classList.add(isCorrect?"correct":"incorrect");});const feedback=$("dailyAnswerFeedback");if(feedback)feedback.textContent=isCorrect?"Correct! Give 15 g of fast-acting oral carbohydrate, then recheck blood glucose after 15 minutes.":"Not quite. The correct answer is B: give 15 g of fast-acting oral carbohydrate because the patient is conscious and can swallow.";}
 async function refreshStudentAccount(){
  if(!sb)return;
  const {data:{user}}=await sb.auth.getUser();
  const logged=!!user;
+ updateHomeWelcome("");
  $("studentLoggedOut").classList.toggle("hide",logged);
  $("studentLoggedIn").classList.toggle("hide",!logged);
  if(!logged){
@@ -1061,6 +1100,7 @@ async function refreshStudentAccount(){
  const {data:profile}=await sb.from("student_profiles").select("full_name,premium_expires_at,portal_student_id,portal_verified_at").eq("user_id",user.id).maybeSingle();
   const studentName=profile?.full_name||user.user_metadata?.full_name||user.email||"Student";
   $("studentWelcome").textContent="Welcome, "+studentName;
+  updateHomeWelcome(studentName);
  const portalVerified=!!(profile?.portal_student_id && profile?.portal_verified_at);
  portalStudentVerified=portalVerified;
  const paidPremium=!!(profile?.premium_expires_at && new Date(profile.premium_expires_at)>new Date());
