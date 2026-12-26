@@ -239,6 +239,28 @@ a{color:var(--green2)}
  border-color:#D4AF37!important;
 }
 
+
+/* Mock exam preparation guide */
+.mock-guide{
+ margin:18px 0 20px;
+ padding:18px 20px;
+ border:1px solid #D9E1EA;
+ border-left:4px solid #D4AF37;
+ border-radius:14px;
+ background:#FAFAF7;
+ color:#292929;
+}
+.mock-guide h3{margin:0 0 10px;color:#142B4A;font-weight:800}
+.mock-guide ul{margin:0;padding-left:21px;line-height:1.7}
+.mock-guide li{margin:3px 0}
+.mock-guide p{margin:12px 0 0;color:#526174;font-weight:700}
+:root[data-theme="dark"] .mock-guide{
+ background:#202B38;color:#F7F5EF;border-color:#465365;
+}
+:root[data-theme="dark"] .mock-guide h3{color:#D4AF37}
+:root[data-theme="dark"] .mock-guide p{color:#D8E0EA}
+@media(max-width:600px){.mock-guide{padding:15px}.mock-guide ul{line-height:1.6}}
+
 </style>
 </head>
 <body>
@@ -336,6 +358,16 @@ a{color:var(--green2)}
 </section>
 <section id="mock" class="page hide">
  <div class="panel"><div class="eyebrow">Timed assessment</div><h2>Mock examination</h2><p class="muted">Free students can take a 10-question mock exam using the 2015 and 2017 question bank. Premium students can access the full question bank.</p>
+  <div class="mock-guide" aria-label="Mock exam instructions">
+   <h3>Before you start</h3>
+   <ul>
+    <li>Find a quiet place and make sure you have enough time.</li>
+    <li>Read each question carefully before choosing an answer.</li>
+    <li>Keep an eye on the timer while completing the exam.</li>
+    <li>Review your score after submitting your answers.</li>
+   </ul>
+   <p>Good luck with your nursing exam preparation!</p>
+  </div>
   <div class="stats"><div class="stat"><strong id="timer">10:00</strong><span>Time allowed</span></div><div class="stat"><strong id="mockCount">0/10</strong><span>Answered</span></div><div class="stat"><strong id="mockScore">—</strong><span>Score</span></div><div class="stat"><strong>10</strong><span>Questions</span></div></div>
   <button class="btn primary" id="startMock">Start / restart mock exam</button><div id="mockArea"></div><hr style="margin:30px 0;border-color:#29483c">
 <h3>📚 Published Practice Exams</h3>
